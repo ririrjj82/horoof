@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>نُخبة الحروف Pro | الساحة النخبوية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Changa:wght@700;800&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+<style>
+  :root {
+    --bg1:#0b0422; --bg2:#1b0c4a; --bg3:#071f42;
+    --glass:rgba(255,255,255,.075); --glass2:rgba(16,9,44,.86);
+    --line:rgba(255,255,255,.15); --txt:#f8f9ff; --muted:#c1bce8;
+    --t1:#00e5ff; --t1d:#007bb8;
+    --t2:#ff2e93; --t2d:#a60d5a;
+    --gold:#ffcc33; --gold2:#ff8524;
+    --ok:#0ff09a; --bad:#ff4764;
+    --sh:0 24px 65px rgba(3,1,18,.62);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,sans-serif; color:var(--txt); min-height:100vh; overflow-x:hidden;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(255,46,147,.30), transparent 36%),
+      radial-gradient(circle at 90% 15%, rgba(0,229,255,.28), transparent 38%),
+      radial-gradient(circle at 50% 95%, rgba(255,204,51,.18), transparent 42%),
+      linear-gradient(140deg,var(--bg1),var(--bg2) 52%,var(--bg3));
+    background-attachment:fixed;
+  }
+  /* خلفية سداسية متحركة ناعمة */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.11;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='110' viewBox='0 0 64 110'%3E%3Cpath d='M32 0l32 18.5v37L32 74 0 55.5v-37zM0 55.5L32 74v36M64 55.5L32 74' fill='none' stroke='%23ffffff' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-size:64px 110px; animation:driftHex 28s linear infinite;
+  }
+  @keyframes driftHex{from{background-position:0 0}to{background-position:64px 110px}}
+
+  .app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+
+  /* الشريط العلوي */
+  .topbar{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 18px;background:rgba(10,5,30,.76);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:11px;cursor:pointer;user-select:none}
+  .logo-hex{
+    width:44px;height:44px;display:grid;place-items:center;font-family:'Changa',sans-serif;
+    font-size:22px;font-weight:800;color:#14082b;
+    background:linear-gradient(135deg,#ffe27a,var(--gold),var(--t2));
+    clip-path:polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);
+    box-shadow:0 0 24px rgba(255,204,51,.55);
+  }
+  .brand strong{
+    display:block;font-family:'Changa',sans-serif;font-size:20px;line-height:1;
+    background:linear-gradient(90deg,#fff,var(--gold),var(--t1));-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+
+  .nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .nbtn{
+    border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--txt);border-radius:12px;
+    padding:7px 12px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.2s;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .nbtn:hover{background:rgba(255,255,255,.17);transform:translateY(-1px);border-color:rgba(255,255,255,.36)}
+  .badge{background:var(--gold);color:#180b32;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:900}
+
+  /* الشاشات */
+  .screen{display:none;width:100%;max-width:1360px;margin:0 auto;padding:20px 16px 42px;flex:1}
+  .screen.active{display:block;animation:rise .32s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  /* الرئيسية */
+  .hero{
+    display:grid;grid-template-columns:1.25fr .85fr;gap:22px;align-items:center;
+    background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    border:1px solid var(--line);border-radius:30px;padding:28px;box-shadow:var(--sh);backdrop-filter:blur(14px);
+    margin-bottom:20px;position:relative;overflow:hidden;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+    background:rgba(255,204,51,.14);border:1px solid rgba(255,204,51,.48);color:var(--gold);
+    font-size:12.5px;font-weight:800;margin-bottom:12px;
+  }
+  .hero h1{
+    font-family:'Changa',sans-serif;font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:1.12;margin-bottom:12px;
+  }
+  .hero h1 span{
+    background:linear-gradient(90deg,var(--t1),var(--gold),var(--t2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);font-size:15.5px;line-height:1.75;margin-bottom:16px}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .mini-preview{
+    background:rgba(9,4,26,.65);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:16px;text-align:center;
+  }
+  .mini-preview small{display:block;color:var(--gold);font-weight:800;margin-bottom:8px;font-size:13px}
+  #heroMiniSvg{width:100%;max-width:290px;margin:0 auto;display:block}
+
+  /* شريط هدف الـ 1000 سؤال */
+  .goal-bar{
+    background:rgba(12,6,34,.75);border:1px solid var(--line);border-radius:18px;padding:12px 18px;
+    margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+  .prog-track{flex:1;min-width:190px;height:12px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+  .prog-fill{height:100%;background:linear-gradient(90deg,var(--t1),var(--gold),var(--t2));border-radius:999px;transition:width .5s ease}
+
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px}
+  .mcard{
+    background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:11px;
+    box-shadow:var(--sh);transition:.25s;backdrop-filter:blur(10px);
+  }
+  .mcard:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.36)}
+  .micon{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;
+    background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
+  }
+  .mcard h3{font-family:'Changa',sans-serif;font-size:21px}
+  .mcard p{color:var(--muted);font-size:13.5px;line-height:1.65;flex:1}
+
+  .pills{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .dpill{
+    padding:7px 2px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);
+    color:var(--txt);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:.2s;
+  }
+  .dpill.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#190c30;border-color:transparent}
+
+  .btn{
+    border:none;border-radius:14px;padding:12px 16px;font-family:inherit;font-size:14.5px;font-weight:800;
+    cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
+  .btn:disabled{opacity:.42;cursor:not-allowed}
+  .b-cyan{background:linear-gradient(135deg,var(--t1),#0095ff);color:#041526;box-shadow:0 8px 22px rgba(0,229,255,.28)}
+  .b-pink{background:linear-gradient(135deg,var(--t2),#ff6347);color:#fff;box-shadow:0 8px 22px rgba(255,46,147,.30)}
+  .b-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a0c30;box-shadow:0 8px 22px rgba(255,204,51,.30)}
+  .b-ok{background:linear-gradient(135deg,var(--ok),#08b8d6);color:#042119}
+  .b-bad{background:linear-gradient(135deg,var(--bad),#b8113a);color:#fff}
+  .b-ghost{background:rgba(255,255,255,.09);border:1px solid var(--line);color:var(--txt)}
+
+  .inp,.sel,.txa{
+    width:100%;background:rgba(7,3,20,.72);border:1.5px solid var(--line);border-radius:13px;
+    padding:10px 13px;color:var(--txt);font-family:inherit;font-size:14.5px;font-weight:700;outline:none;transition:.2s;
+  }
+  .inp:focus,.txa:focus{border-color:var(--t1);box-shadow:0 0 0 3px rgba(0,229,255,.18)}
+  .sel{width:auto;cursor:pointer;padding:6px 10px;font-size:13px}
+
+  .setbar{
+    margin-top:16px;padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;font-size:13px;font-weight:700;color:var(--muted);
+  }
+  .setbar label{display:inline-flex;align-items:center;gap:7px}
+
+  /* ساحة اللعب */
+  .scores{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:14px}
+  .tbox{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-radius:20px;
+    background:rgba(255,255,255,.07);border:2px solid transparent;transition:.28s;
+  }
+  .tbox.t1.active{border-color:var(--t1);background:linear-gradient(135deg,rgba(0,229,255,.22),rgba(0,123,184,.12));box-shadow:0 0 30px rgba(0,229,255,.28)}
+  .tbox.t2.active{border-color:var(--t2);background:linear-gradient(135deg,rgba(255,46,147,.22),rgba(166,13,90,.12));box-shadow:0 0 30px rgba(255,46,147,.28)}
+  .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+  .dot.t1{background:var(--t1);box-shadow:0 0 12px var(--t1)}
+  .dot.t2{background:var(--t2);box-shadow:0 0 12px var(--t2)}
+  .tscore{font-family:'Changa',sans-serif;font-size:32px;line-height:1}
+  .tscore.t1{color:var(--t1)} .tscore.t2{color:var(--t2)}
+  .streak{font-size:12px;color:var(--gold);font-weight:900}
+
+  .rmid{
+    text-align:center;padding:8px 18px;border-radius:16px;
+    background:rgba(255,204,51,.12);border:1px solid rgba(255,204,51,.44);
+  }
+  .rmid strong{display:block;color:var(--gold);font-family:'Changa',sans-serif;font-size:17px}
+  .rmid small{font-size:11.5px;color:var(--muted)}
+
+  .arena{display:grid;grid-template-columns:minmax(310px,1.12fr) minmax(300px,.98fr);gap:18px;align-items:start}
+  .board-wrap{
+    background:rgba(12,6,34,.78);border:1px solid var(--line);border-radius:26px;padding:14px 12px;
+    box-shadow:var(--sh);backdrop-filter:blur(14px);display:flex;flex-direction:column;align-items:center;
+  }
+  #hexSvg{width:100%;max-width:560px;height:auto;display:block;user-select:none}
+  .hcell{cursor:pointer;transition:.16s}
+  .hcell:hover .hpoly{filter:brightness(1.22)}
+  .hpoly{transition:fill .24s,stroke .22s}
+  .hltr{font-family:'Changa',sans-serif;font-weight:800;font-size:31px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .hcell.sel .hpoly{stroke:var(--gold)!important;stroke-width:5px!important;filter:drop-shadow(0 0 14px rgba(255,204,51,.95))}
+  .hcell.win .hpoly{stroke:#fff!important;stroke-width:5.5px!important;animation:winPulse .75s ease-in-out infinite alternate}
+  @keyframes winPulse{from{filter:drop-shadow(0 0 8px var(--gold)) brightness(1.08)}to{filter:drop-shadow(0 0 24px #fff) brightness(1.38)}}
+
+  .banner{
+    width:100%;margin-top:8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);
+    border:1px solid var(--line);font-size:13.5px;font-weight:800;text-align:center;min-height:42px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+
+  /* الجرس السريع */
+  .buzzers{display:none;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:10px}
+  .buzzers.show{display:grid}
+  .buzz-btn{
+    padding:14px;border-radius:16px;border:2px solid transparent;font-family:'Changa',sans-serif;
+    font-size:16px;cursor:pointer;transition:.15s;color:#fff;font-weight:800;
+  }
+  .buzz-btn.t1{background:linear-gradient(135deg,#00b8d4,#0066a6);border-color:var(--t1)}
+  .buzz-btn.t2{background:linear-gradient(135deg,#ff2e93,#a80c5c);border-color:#ff89c4}
+  .buzz-btn:active{transform:scale(.95)}
+
+  /* بطاقة السؤال */
+  .qcard{
+    background:linear-gradient(165deg,rgba(28,14,68,.92),rgba(10,16,50,.92));
+    border:1.5px solid rgba(255,255,255,.20);border-radius:26px;padding:22px;
+    box-shadow:var(--sh);backdrop-filter:blur(16px);min-height:430px;display:flex;flex-direction:column;gap:14px;
+  }
+  .qempty{margin:auto;text-align:center;padding:26px 14px;color:var(--muted)}
+  .qempty .emo{font-size:58px;display:block;margin-bottom:10px}
+  .qhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .qhex{
+    width:62px;height:62px;display:grid;place-items:center;font-family:'Changa',sans-serif;font-size:32px;
+    color:#16082d;background:linear-gradient(135deg,#ffe27a,var(--gold),var(--gold2));
+    clip-path:polygon(50% 0%,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);box-shadow:0 0 24px rgba(255,204,51,.48);
+  }
+  .qmeta{flex:1;display:flex;flex-direction:column;gap:4px}
+  .qcat{
+    display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800;
+    border:1px solid transparent;
+  }
+  .qcat.ديني{background:rgba(15,240,154,.15);color:var(--ok);border-color:rgba(15,240,154,.4)}
+  .qcat.جغرافي{background:rgba(0,229,255,.15);color:var(--t1);border-color:rgba(0,229,255,.4)}
+  .qcat.أدبي{background:rgba(255,46,147,.16);color:#ff94ca;border-color:rgba(255,46,147,.4)}
+  .qcat.عام{background:rgba(255,204,51,.15);color:var(--gold);border-color:rgba(255,204,51,.4)}
+
+  .tring{position:relative;width:62px;height:62px;flex-shrink:0}
+  .tring svg{transform:rotate(-90deg);width:62px;height:62px}
+  .tnum{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:900}
+  .tnum.warn{color:var(--bad);animation:bl .55s infinite}
+  @keyframes bl{50%{opacity:.35}}
+
+  .qtext{
+    font-size:clamp(1.08rem,2.1vw,1.3rem);font-weight:800;line-height:1.78;padding:16px;
+    border-radius:18px;background:rgba(255,255,255,.06);border-right:4px solid var(--gold);
+  }
+  .qfb{display:none;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:800;line-height:1.6}
+  .qfb.show{display:block;animation:rise .2s ease}
+  .qfb.ok{background:rgba(15,240,154,.16);border:1px solid var(--ok);color:#a6ffe0}
+  .qfb.bad{background:rgba(255,71,100,.16);border:1px solid var(--bad);color:#ffb6c3}
+  .qfb.info{background:rgba(255,204,51,.15);border:1px solid var(--gold);color:#ffe7a0}
+  .qacts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .qacts .full{grid-column:1/-1}
+  .rbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}
+  .remoji{border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:10px;padding:4px 9px;font-size:18px;cursor:pointer;transition:.15s}
+  .remoji:hover{transform:scale(1.22);background:rgba(255,255,255,.18)}
+
+  /* بنك الأسئلة */
+  .panel{background:rgba(14,7,38,.82);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:15px;box-shadow:var(--sh)}
+  .covgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-top:10px}
+  .cchip{
+    background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:10px;text-align:center;
+    padding:5px 2px;cursor:pointer;transition:.15s;
+  }
+  .cchip strong{display:block;color:var(--gold);font-size:16px}
+  .cchip small{color:var(--muted);font-size:11px}
+  .cchip.active{background:rgba(0,229,255,.22);border-color:var(--t1)}
+  .blist{max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+  .bitem{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 13px;display:flex;gap:11px;align-items:flex-start}
+  .bltr{min-width:34px;height:34px;border-radius:10px;background:var(--gold);color:#190c30;font-weight:900;font-size:18px;display:grid;place-items:center}
+
+  /* مودالات */
+  .mbk{position:fixed;inset:0;background:rgba(5,2,18,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+  .mbk.open{display:flex;animation:rise .22s ease}
+  .modal{
+    width:100%;max-width:520px;border-radius:26px;padding:24px;text-align:center;
+    background:linear-gradient(160deg,#26125c,#0f163d);border:1.5px solid rgba(255,255,255,.24);box-shadow:var(--sh);
+  }
+  .modal h2{font-family:'Changa',sans-serif;font-size:28px;margin-bottom:8px}
+  .modal p{color:var(--muted);font-size:14.5px;line-height:1.7;margin-bottom:14px}
+  .codebox{
+    font-size:34px;font-weight:900;letter-spacing:6px;color:var(--gold);background:rgba(0,0,0,.38);
+    border:2px dashed var(--gold);border-radius:16px;padding:12px;margin:10px 0;direction:ltr;user-select:all;
+  }
+
+  .toast{
+    position:fixed;bottom:18px;right:18px;z-index:150;background:rgba(12,6,36,.96);border:1.5px solid var(--gold);
+    color:var(--txt);padding:11px 16px;border-radius:14px;font-weight:800;font-size:13.5px;box-shadow:var(--sh);display:none;
+  }
+  .toast.show{display:block;animation:rise .2s ease}
+  .femo{position:fixed;bottom:76px;left:50%;font-size:44px;pointer-events:none;z-index:120;animation:upE 1.5s ease-out forwards}
+  @keyframes upE{from{opacity:1;transform:translate(-50%,0) scale(.7)}to{opacity:0;transform:translate(-50%,-210px) scale(1.45)}}
+  #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:95}
+
+  @media(max-width:940px){
+    .hero,.arena{grid-template-columns:1fr}
+    .scores{grid-template-columns:1fr 1fr}
+    .rmid{grid-column:1/-1;order:-1}
+    .qcard{min-height:auto}
+  }
+  @media(max-width:520px){
+    .nbtn span.lbl{display:none}
+    .pills{grid-template-columns:repeat(2,1fr)}
+    .qacts{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="app">
+  <header class="topbar">
+    <div class="brand" onclick="goHome()">
+      <div class="logo-hex">ح</div>
+      <div>
+        <strong>نُخبة الحروف Pro</strong>
+        <small>تحدي نخبوي • أونلاين • ذكاء اصطناعي</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nbtn" onclick="goHome()">🏠 <span class="lbl">الرئيسية</span></button>
+      <button class="nbtn" onclick="startGame('ai',3)">⚡ <span class="lbl">تجربة سريعة</span></button>
+      <button class="nbtn" onclick="openBank()">📚 <span class="lbl">بنك الأسئلة</span><span class="badge" id="topCnt">224</span></button>
+      <button class="nbtn" onclick="openModal('rulesModal')">📜 <span class="lbl">القوانين</span></button>
+      <button class="nbtn" id="sndBtn" onclick="toggleSound()">🔊</button>
+      <button class="nbtn" onclick="toggleFS()">⛶</button>
+    </nav>
+  </header>
+
+  <!-- الرئيسية -->
+  <main class="screen active" id="homeScreen">
+    <section class="hero">
+      <div>
+        <div class="hero-badge">🏆 استوديو التحدي النخبوي • 28 حرفاً عربياً</div>
+        <h1>العب <span>نُخبة الحروف</span><br/>بأداء أسرع وتصميم استثنائي</h1>
+        <p>
+          خلايا سداسية ثلاثية الأبعاد، أسئلة دقيقة في <strong>الدين والجغرافيا والخرائط والأدب والثقافة العامة</strong>،
+          جرس سرعة للتجمعات، ذكاء اصطناعي يحاصرك بذكاء، وغرف أونلاين برابط دعوة فوري!
+        </p>
+        <div class="hero-cta">
+          <button class="btn b-gold" onclick="startGame('ai',5)">🚀 ابدأ المواجهة (5×5)</button>
+          <button class="btn b-cyan" onclick="startGame('ai',3)">⚡ جرّب جولة سريعة (3×3)</button>
+        </div>
+      </div>
+      <div class="mini-preview">
+        <small>معاينة تفاعلية للوحة السداسية</small>
+        <svg id="heroMiniSvg" viewBox="0 0 280 230"></svg>
+      </div>
+    </section>
+
+    <div class="goal-bar">
+      <strong>🎯 تقدّم بنك الأسئلة نحو 1000 سؤال:</strong>
+      <div class="prog-track"><div class="prog-fill" id="goalFill" style="width:22%"></div></div>
+      <strong style="color:var(--gold)"><span id="goalCnt">224</span> / 1000</strong>
+      <button class="nbtn" onclick="openBank()">➕ إضافة / لصق دفعة JSON</button>
+    </div>
+
+    <section class="grid4">
+      <article class="mcard">
+        <div class="micon">🤖</div>
+        <h3>ضد الذكاء الاصطناعي</h3>
+        <p>خوارزمية المسار الأقصر لبناء خطه وقطع طريقك. اختر مستوى التحدي:</p>
+        <div class="pills" id="aiPills">
+          <button class="dpill" data-d="easy">مبتدئ</button>
+          <button class="dpill active" data-d="medium">متوسط</button>
+          <button class="dpill" data-d="hard">خبير</button>
+          <button class="dpill" data-d="elite">نخبوي</button>
+        </div>
+        <button class="btn b-cyan" onclick="startGame('ai', Number(document.getElementById('sizeSel').value))">ابدأ ضد الذكاء</button>
+      </article>
+
+      <article class="mcard">
+        <div class="micon">🌐</div>
+        <h3>أونلاين برابط دعوة</h3>
+        <p>أنشئ غرفة فورية بكود 5 أحرف أو رابط دعوة مباشر يفتحه صديقك ويدخل فوراً!</p>
+        <button class="btn b-pink" onclick="createRoom()">✨ إنشاء غرفة أونلاين</button>
+        <div style="display:flex;gap:7px">
+          <input class="inp" id="joinInp" maxlength="6" placeholder="كود الغرفة" style="text-align:center;letter-spacing:3px;text-transform:uppercase" />
+          <button class="btn b-ghost" onclick="joinRoom()">دخول</button>
+        </div>
+      </article>
+
+      <article class="mcard">
+        <div class="micon">🎤</div>
+        <h3>تجمّع / جرس سرعة</h3>
+        <p>العب مع الأصدقاء على نفس الجهاز أو الشاشة الكبيرة مع جرس سرعة (`A` و`L`) وأزرار تحكيم!</p>
+        <button class="btn b-gold" onclick="startGame('local', Number(document.getElementById('sizeSel').value))">👥 لاعبان محلياً</button>
+        <button class="btn b-ghost" onclick="startGame('host', Number(document.getElementById('sizeSel').value))">🔔 وضع المُقدّم + الجرس</button>
+      </article>
+
+      <article class="mcard">
+        <div class="micon">📚</div>
+        <h3>بنك الأسئلة (إلى 1000+)</h3>
+        <p>224 سؤالاً مدققاً مدمجاً + لصق دفعات JSON مباشرة للوصول إلى 1000 سؤال وأكثر مع كشف التكرار.</p>
+        <button class="btn b-ok" onclick="openBank()">🗂️ إدارة واستيراد الأسئلة</button>
+      </article>
+    </section>
+
+    <section class="setbar">
+      <label>📐 حجم اللوحة:
+        <select class="sel" id="sizeSel"><option value="5" selected>5×5 كلاسيكي (25 حرفاً)</option><option value="3">3×3 سريع (9 حروف)</option></select>
+      </label>
+      <label>⏱️ المؤقت:
+        <select class="sel" id="tmrSel"><option value="20">20 ث</option><option value="30" selected>30 ث</option><option value="45">45 ث</option><option value="0">بلا</option></select>
+      </label>
+      <label>⏭️ التخطي:
+        <select class="sel" id="skpSel"><option value="3">3</option><option value="5" selected>5</option><option value="99">مفتوح</option></select>
+      </label>
+      <label>🏆 البطولة:
+        <select class="sel" id="serSel"><option value="0" selected>مفتوحة مستمرة</option><option value="2">الأفضل من 3</option><option value="3">الأفضل من 5</option></select>
+      </label>
+      <label>🗂️ التصنيف:
+        <select class="sel" id="catSel"><option value="all" selected>الكل</option><option value="ديني">ديني</option><option value="جغرافي">جغرافي</option><option value="أدبي">أدبي</option><option value="عام">ثقافي عام</option></select>
+      </label>
+    </section>
+  </main>
+
+  <!-- ساحة اللعب -->
+  <main class="screen" id="gameScreen">
+    <div class="scores">
+      <div class="tbox t1" id="tb1">
+        <div style="display:flex;align-items:center;gap:9px">
+          <span class="dot t1"></span>
+          <div>
+            <strong id="tn1">السماوي</strong>
+            <div style="font-size:11.5px;color:var(--muted)">يمين ↔ يسار <span class="streak" id="st1"></span></div>
+          </div>
+        </div>
+        <div class="tscore t1" id="sc1">0</div>
+      </div>
+
+      <div class="rmid">
+        <strong id="rdLbl">الجولة 1</strong>
+        <small id="mdLbl">ضد الذكاء</small>
+      </div>
+
+      <div class="tbox t2" id="tb2">
+        <div class="tscore t2" id="sc2">0</div>
+        <div style="display:flex;align-items:center;gap:9px;text-align:left">
+          <div>
+            <strong id="tn2">المرجاني</strong>
+            <div style="font-size:11.5px;color:var(--muted)"><span class="streak" id="st2"></span> أعلى ↔ أسفل</div>
+          </div>
+          <span class="dot t2"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="arena">
+      <section class="board-wrap">
+        <svg id="hexSvg" viewBox="0 0 600 500"></svg>
+        <div class="banner" id="banner">اختر حرفاً من الخلية السداسية لبدء التحدي!</div>
+        <div class="buzzers" id="buzzers">
+          <button class="buzz-btn t1" onclick="pressBuzzer(1)">🔔 جرس السماوي (A)</button>
+          <button class="buzz-btn t2" onclick="pressBuzzer(2)">🔔 جرس المرجاني (L)</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+          <button class="nbtn" onclick="newRound(true)">🔄 لوحة جديدة</button>
+          <button class="nbtn" id="roomPill" style="display:none" onclick="copyInviteLink()">🔗 نسخ رابط الدعوة (<span id="roomCodeLbl"></span>)</button>
+          <button class="nbtn" onclick="goHome()">🚪 الرئيسية</button>
+        </div>
+      </section>
+
+      <section class="qcard">
+        <div class="qempty" id="qEmpty">
+          <span class="emo">✨</span>
+          <h3 style="color:#fff;font-family:'Changa',sans-serif;font-size:24px;margin-bottom:6px">اختر حرفك الآن!</h3>
+          <p>اضغط على أي خلية سداسية في اللوحة ليظهر سؤال نخبوي يبدأ بحرفها.</p>
+        </div>
+
+        <div id="qActive" style="display:none;flex-direction:column;gap:13px">
+          <div class="qhead">
+            <div class="qhex" id="qLtr">ا</div>
+            <div class="qmeta">
+              <span class="qcat" id="qCat">ثقافي عام</span>
+              <small style="color:var(--gold);font-weight:800">★★★ سؤال نخبوي مدقّق</small>
+            </div>
+            <div class="tring" id="tRing">
+              <svg viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="6"/>
+                <circle id="tArc" cx="32" cy="32" r="27" fill="none" stroke="#ffcc33" stroke-width="6" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="0"/>
+              </svg>
+              <div class="tnum" id="tNum">30</div>
+            </div>
+          </div>
+
+          <div class="qtext" id="qTxt"></div>
+          <div id="ansWrap"><input class="inp" id="ansInp" placeholder="اكتب الإجابة هنا (تبدأ بنفس الحرف)..." autocomplete="off" /></div>
+          <div class="qfb" id="qFb"></div>
+
+          <div class="qacts" id="stdActs">
+            <button class="btn b-cyan full" id="subBtn" onclick="submitAns()">✅ تحقق من الإجابة</button>
+            <button class="btn b-gold" id="skpBtn" onclick="skipQ()">⏭️ تخطي السؤال (<span id="skpCnt">5</span>)</button>
+            <button class="btn b-ghost" id="revBtn" onclick="revealQ()">👁️ الوصول / كشف الإجابة</button>
+          </div>
+
+          <div id="hostActs" style="display:none;flex-direction:column;gap:9px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+              <button class="btn b-ok" onclick="hostJudge(true)">✓ صحيح للفريق الحالي</button>
+              <button class="btn b-bad" onclick="hostJudge(false)">✗ خطأ (تحويل للخصم)</button>
+            </div>
+            <div class="qacts">
+              <button class="btn b-gold" onclick="skipQ()">⏭️ تخطي (<span id="skpCntH">5</span>)</button>
+              <button class="btn b-ghost" onclick="toggleHostAns()">👁️ إظهار / إخفاء الإجابة</button>
+            </div>
+          </div>
+
+          <div class="rbar">
+            <small style="color:var(--muted);font-weight:700">تفاعل مباشر:</small>
+            <div style="display:flex;gap:5px">
+              <button class="remoji" onclick="react('🔥')">🔥</button>
+              <button class="remoji" onclick="react('👏')">👏</button>
+              <button class="remoji" onclick="react('🤯')">🤯</button>
+              <button class="remoji" onclick="react('😂')">😂</button>
+              <button class="remoji" onclick="react('👑')">👑</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- بنك الأسئلة -->
+  <main class="screen" id="bankScreen">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <div>
+        <h2 style="font-family:'Changa',sans-serif;font-size:28px">📚 بنك الأسئلة (<span id="bTot">224</span> / 1000)</h2>
+        <p style="color:var(--muted);font-size:13.5px">الصق دفعات JSON مباشرةً أو ارفع ملفاً للوصول إلى 1000+ سؤال بكل سهولة.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn b-ok" onclick="document.getElementById('fileImp').click()">📥 رفع ملف JSON</button>
+        <input type="file" id="fileImp" accept=".json" style="display:none" onchange="importFile(event)" />
+        <button class="btn b-cyan" onclick="exportBank()">📤 تصدير الكل</button>
+        <button class="btn b-ghost" onclick="goHome()">← رجوع</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:8px">📋 لصق دفعة أسئلة JSON مباشرةً (مثالي للجوال)</h3>
+      <textarea class="txa" id="pasteBox" rows="4" placeholder='الصق مصفوفة JSON هنا مثل: [["ا","ديني","السؤال؟","الإجابة","ملاحظة"]]'></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn b-gold" onclick="importPaste()">⚡ إضافة الدفعة للبنك الآن</button>
+        <button class="btn b-ghost" onclick="document.getElementById('pasteBox').value=''">مسح المربع</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <strong>تغطية الحروف العربية (اضغط للتصفية):</strong>
+        <button class="nbtn" onclick="setBLtr('')">عرض الكل</button>
+      </div>
+      <div class="covgrid" id="covGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <input class="inp" id="bSrch" placeholder="ابحث في الأسئلة أو الإجابات..." oninput="renderBank()" style="flex:1;min-width:190px" />
+        <select class="sel" id="bCat" onchange="renderBank()">
+          <option value="all">جميع التصنيفات</option><option value="ديني">ديني</option><option value="جغرافي">جغرافي</option><option value="أدبي">أدبي</option><option value="عام">ثقافي عام</option>
+        </select>
+      </div>
+      <div class="blist" id="bList"></div>
+    </div>
+  </main>
+</div>
+
+<!-- مودال الفوز -->
+<div class="mbk" id="winModal">
+  <div class="modal">
+    <div style="font-size:62px">🏆</div>
+    <h2 id="wTitle">فاز الفريق السماوي!</h2>
+    <p id="wSub">مسار عبقري مكتمل!</p>
+    <div style="display:flex;justify-content:center;gap:24px;font-size:19px;font-weight:900;margin:10px 0 16px">
+      <span style="color:var(--t1)">السماوي: <span id="ws1">0</span></span>
+      <span style="color:var(--t2)">المرجاني: <span id="ws2">0</span></span>
+    </div>
+    <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+      <button class="btn b-gold" onclick="rematch()">🔥 جولة جديدة</button>
+      <button class="btn b-ghost" onclick="closeModal('winModal')">معاينة اللوحة</button>
+      <button class="btn b-ghost" onclick="closeModal('winModal');goHome()">الرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<!-- مودال الأونلاين -->
+<div class="mbk" id="onModal">
+  <div class="modal">
+    <h2 id="omTitle">🌐 غرفة اللعب أونلاين</h2>
+    <p id="omDesc">أرسل الكود أو رابط الدعوة لصديقك:</p>
+    <div class="codebox" id="omCode">-----</div>
+    <p id="omStat" style="color:var(--t1);font-weight:800">جاري التهيئة...</p>
+    <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+      <button class="btn b-cyan" onclick="copyInviteLink()">🔗 نسخ رابط الدعوة</button>
+      <button class="btn b-ghost" onclick="cancelOnline()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- مودال القوانين -->
+<div class="mbk" id="rulesModal">
+  <div class="modal" style="text-align:right">
+    <h2 style="text-align:center">📜 قوانين نُخبة الحروف Pro</h2>
+    <p>
+      • <strong>الفريق السماوي</strong> يربط الحافة <strong>اليمنى باليسرى</strong>.<br/>
+      • <strong>الفريق المرجاني</strong> يربط الحافة <strong>العليا بالسفلى</strong>.<br/>
+      • كل إجابة تبدأ بنفس حرف الخلية المختارة (مع تجاهل «ال» التعريف والتشكيل وتوحيد الهمزات تلقائياً).<br/>
+      • <strong>زر تخطي السؤال</strong> يعطيك سؤالاً آخر لنفس الحرف فوراً.<br/>
+      • <strong>زر الوصول / كشف الإجابة</strong> يكشف الإجابة والمعلومة الإثرائية ويحوّل الدور.<br/>
+      • في وضع <strong>المُقدّم</strong> يمكنك استخدام الجرس: زر <code>A</code> للسماوي وزر <code>L</code> للمرجاني!
+    </p>
+    <div style="text-align:center"><button class="btn b-gold" onclick="closeModal('rulesModal')">ممتاز، لنبدأ!</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LETTERS = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
+
+/* 224 سؤالاً نخبوياً مدققاً وموزعاً بالتساوي: 8 لكل حرف × 28 حرفاً = 56×4 تصنيفات */
+const BASE_TUPLES = [
+  ['ا','ديني','صحابي من العشرة المبشرين بالجنة لقّبه النبي ﷺ بـ«أمين هذه الأمة» وولّي قيادة الشام؟','أبو عبيدة بن الجراح','عامر بن عبد الله بن الجراح'],
+  ['ا','ديني','تابعي يمني بارّ بأمه أخبر النبي ﷺ أنه خير التابعين وإن كان لا يظهر في الناس؟','أويس القرني','من قبيلة مراد باليمن'],
+  ['ا','جغرافي','بحر داخلي مغلق بين كازاخستان وأوزبكستان انكمش بشكل بيئي مأساوي في القرن العشرين؟','آرال','كان رابع أكبر بحيرة داخلية'],
+  ['ا','جغرافي','دولة حبيسة في جنوب القوقاز عاصمتها يريفان وتحدها جورجيا وأذربيجان وإيران وتركيا؟','أرمينيا','موطن جبل أرارات التاريخي'],
+  ['ا','أدبي','أديب ومفكر عباسي لُقّب بفيلسوف الأدباء ومؤلف «الإمتاع والمؤانسة» و«المقابسات»؟','أبو حيان التوحيدي','توفي نحو سنة 414 هـ'],
+  ['ا','أدبي','إمام لغوي وأديب رحل من بغداد إلى الأندلس وألّف كتاب «الأمالي» في قرطبة؟','أبو علي القالي','إسماعيل بن القاسم البغدادي'],
+  ['ا','عام','عالم عربي مسلم صاحب كتاب «المناظر» ومؤسس علم البصريات التجريبي الحديث؟','ابن الهيثم','الحسن بن الهيثم'],
+  ['ا','عام','مؤرخ ومفكر عربي مؤسس علم الاجتماع الحديث ومؤلف «المقدمة»؟','ابن خلدون','وُلد في تونس سنة 732 هـ'],
+  ['ب','ديني','الصحابي الذي أعتقه أبو بكر الصديق وكان أول مؤذن في الإسلام وشارك في بدر؟','بلال بن رباح','توفي في دمشق سنة 20 هـ'],
+  ['ب','ديني','الغزوة الكبرى الأولى في 17 رمضان سنة 2 هـ التي سماها القرآن الكريم «يوم الفرقان»؟','بدر','أول نصر فاصل للمسلمين'],
+  ['ب','جغرافي','أعمق بحيرة عذبة في العالم تقع في جنوب سيبيريا الروسية؟','بايكال','يصل عمقها إلى 1642 متراً'],
+  ['ب','جغرافي','دولة جزرية في الكاريبي الشرقي عاصمتها بريدجتاون وتحولت لجمهورية عام 2021؟','بربادوس','من جزر الأنتيل الصغرى'],
+  ['ب','أدبي','شاعر مخضرم بين الأموية والعباسية وُلد ضريراً وعُدّ من أوائل المجددين وكُني بأبي معاذ؟','بشار بن برد','رائد البديع العباسي'],
+  ['ب','أدبي','شاعر عباسي من منبج تلميذ أبي تمام، عُرف بسلاسة لفظه وصاحب «سينية الإيوان»؟','البحتري','الوليد بن عبيد الطائي'],
+  ['ب','عام','عالم سويسري يُنسب إليه المبدأ الذي يفسر انخفاض ضغط المائع عند ازدياد سرعته؟','برنولي','دانيال برنولي (1738)'],
+  ['ب','عام','عالم إنجليزي واضع قانون تناسب حجم الغاز عكسياً مع ضغطه عند ثبات الحرارة؟','بويل','روبرت بويل (1662)'],
+  ['ت','ديني','آخر غزوة قادها النبي ﷺ في السنة التاسعة للهجرة وسميت غزوة العسرة؟','تبوك','وقعت في قيظ شديد'],
+  ['ت','ديني','أحد الأئمة الستة أصحاب السنن، مؤلف «الجامع» وكان ضريراً في آخر عمره من أهل ترمذ؟','الترمذي','أبو عيسى محمد بن عيسى'],
+  ['ت','جغرافي','أعلى بحيرة كبرى صالحة للملاحة في العالم تقع بين بيرو وبوليفيا في الأنديز؟','تيتيكاكا','ترتفع نحو 3812 متراً'],
+  ['ت','جغرافي','عاصمة إستونيا التاريخية المطلة على خليج فنلندا في بحر البلطيق؟','تالين','مدينتها القديمة تراث عالمي'],
+  ['ت','أدبي','شاعر جاهلي صعلوك اسمه ثابت بن جابر وارتبط لقبه بقصة السيف أو الأفعى؟','تأبط شراً','صاحب «إن بالشعب الذي دون سلع»'],
+  ['ت','أدبي','معجم عربي موسوعي ضخم ألّفه مرتضى الزبيدي شرحاً للقاموس المحيط في القرن 12 هـ؟','تاج العروس','من أوسع المعاجم العربية'],
+  ['ت','عام','منطقة في سيبيريا شهدت عام 1908 انفجاراً جوياً غامضاً سوّى نحو 2000 كم² من الغابات؟','تونغوسكا','أكبر حادث اصطدام جوي حديث'],
+  ['ت','عام','عنصر شبه فلزي نادر عدده الذري 52 يُستخدم في الألواح الشمسية والسبائك؟','تيلوريوم','رمزه الكيميائي Te'],
+  ['ث','ديني','الغار الجبلي جنوب مكة الذي احتمى به النبي ﷺ وأبو بكر ثلاث ليالٍ عند الهجرة؟','ثور','غير غار حراء'],
+  ['ث','ديني','صحابي شهيد يوم اليمامة كان خطيب الأنصار وذا صوت جهوري بالقرآن وبُشّر بالجنة؟','ثابت بن قيس','من خطباء النبي ﷺ'],
+  ['ث','جغرافي','الاسم اليوناني القديم لجزيرة سانتوريني البركانية في بحر إيجة؟','ثيرا','يرتبط ثورانها بأسطورة أتلانتس'],
+  ['ث','جغرافي','إقليم وسهل تاريخي خصيب في وسط اليونان تشتهر فيه صخور ميتيورا المعلقة؟','ثيساليا','تحيط به جبال أوليمبوس'],
+  ['ث','أدبي','أديب ولغوي نيسابوري مؤلف «يتيمة الدهر» و«فقه اللغة وسر العربية»؟','الثعالبي','عبد الملك بن محمد الثعالبي'],
+  ['ث','أدبي','إمام نحوي كوفي عُرف بمناظراته الشهيرة مع المبرد البصري ومؤلف كتاب «الفصيح»؟','ثعلب','أحمد بن يحيى الشيباني'],
+  ['ث','عام','عنصر كيميائي مشع عدده الذري 90 سُمّي تيمناً بإله الرعد الإسكندنافي؟','ثوريوم','رمزه الكيميائي Th'],
+  ['ث','عام','منطقة زمكانية في الكون ذات جاذبية فائقة لا يفلت منها حتى الضوء؟','ثقب أسود','يحيط به أفق الحدث'],
+  ['ج','ديني','صحابي هاشمي خطب أمام النجاشي في الحبشة واستشهد يوم مؤتة فلُقّب بـ«ذو الجناحين»؟','جعفر بن أبي طالب','ابن عم النبي ﷺ'],
+  ['ج','ديني','صحابي أنصاري جليل روى مئات الأحاديث وعلّم الناس بالمسجد النبوي مع أبيه عبد الله؟','جابر بن عبد الله','من المكثرين في الرواية'],
+  ['ج','جغرافي','نهر استراتيجي ينبع من مرتفعات إثيوبيا ويجري جنوب الصومال ليصب في المحيط الهندي؟','جوبا','يصب قرب مدينة كيسمايو'],
+  ['ج','جغرافي','أكثر جزر إندونيسيا اكتظاظاً بالسكان وتضم العاصمة جاكرتا؟','جاوة','يسكنها أكثر من نصف سكان إندونيسيا'],
+  ['ج','أدبي','بلاغي وناقد فذّ واضع «نظرية النظم» ومؤلف «دلائل الإعجاز» و«أسرار البلاغة»؟','الجرجاني','عبد القاهر الجرجاني'],
+  ['ج','أدبي','شاعر أموي من فرسان النقائض صاحب بيت «إن العيون التي في طرفها حور»؟','جرير','جرير بن عطية التميمي'],
+  ['ج','عام','جهاز ميكانيكي يعتمد على حفظ الزخم الزاوي لتثبيت الاتجاه في الطائرات والسفن؟','جيروسكوب','اخترعه ليون فوكو عام 1852'],
+  ['ج','عام','عالم عربي مسلم من الكوفة يُلقّب بـ«أبي الكيمياء» وأدخل التجربة المخبرية والتقطير؟','جابر بن حيان','من أعلام القرن الثاني الهجري'],
+  ['ح','ديني','صحابي لُقّب بـ«صاحب سر رسول الله ﷺ» لمعرفته بأسماء المنافقين؟','حذيفة بن اليمان','أُرسل ليلة الأحزاب'],
+  ['ح','ديني','شاعر الرسول ﷺ الذي دافع عن الإسلام بشعره ونصب له النبي ﷺ منبراً في المسجد؟','حسان بن ثابت','من شعراء الأنصار'],
+  ['ح','جغرافي','إقليم تاريخي وجغرافي واسع في جنوب شبه الجزيرة العربية اشتهر بشبام الطينية؟','حضرموت','تقع في اليمن'],
+  ['ح','جغرافي','مدينة سورية تاريخية على نهر العاصي اشتهرت بنواعيرها المائية الخشبية الضخمة؟','حماة','تعود نواعيرها للعصر البيزنطي'],
+  ['ح','أدبي','أديب بصري شهير بلغت مقاماته الأدبية خمسين مقامة عُرفت بقمة الصنعة اللفظية؟','الحريري','بطل مقاماته أبو زيد السروجي'],
+  ['ح','أدبي','شاعر جاهلي من أصحاب المعلقات مطلع معلقته «آذنتنا ببينها أسماءُ»؟','الحارث بن حلزة','من بني بكر بن وائل'],
+  ['ح','عام','سادس ملوك بابل الأولى، واضع إحدى أقدم المدونات القانونية المنقوشة على مسلّة بازلتية؟','حمورابي','محفوظة في متحف اللوفر'],
+  ['ح','عام','اللوحة الحجرية المكتشفة سنة 1799 والتي مكّنت شامبليون من فك رموز الهيروغليفية؟','حجر رشيد','اكتُشف خلال الحملة الفرنسية'],
+  ['خ','ديني','صحابي أسره بنو لحيان فصلبوه بمكة، وهو أول من سنّ ركعتين عند القتل؟','خبيب بن عدي','استشهد بعد يوم الرجيع'],
+  ['خ','ديني','أول زوجات النبي ﷺ وأم المؤمنين التي آزرته عند بدء الوحي وبُشّرت ببيت من قصب؟','خديجة بنت خويلد','سيدة نساء أهل الجنة'],
+  ['خ','جغرافي','إقليم تاريخي في آسيا الوسطى على مجرى نهر جيحون الأسفل نُسب إليه مؤسس علم الجبر؟','خوارزم','بين أوزبكستان وتركمانستان'],
+  ['خ','جغرافي','خليج بحري واسع يتفرّع من بحر البلطيق ويفصل بين السويد وفنلندا؟','خليج بوثنيا','يتجمد جزء كبير منه شتاءً'],
+  ['خ','أدبي','إمام لغوي بصري ابتكر علم العروض وألّف معجم «العين»؟','الخليل بن أحمد','أستاذ سيبويه'],
+  ['خ','أدبي','شاعرة مخضرمة رثت إخوتها ولا سيما صخر ومعاوية في أبلغ مراثي العرب؟','الخنساء','تماضر بنت عمرو السلمية'],
+  ['خ','عام','مجموعة خطوات رياضية ومنطقية متسلسلة لحل مسألة ما، سُميت نسبة لعالم بغداد؟','خوارزمية','من اسم الخوارزمي'],
+  ['خ','عام','نبات عشبي خشبي سريع النمو ينتمي للفصيلة النجيلية وتقتات عليه الباندا العملاقة؟','خيزران','تصل سرعة نموه لمتر يومياً'],
+  ['د','ديني','صحابي جميل الصورة كان جبريل يتمثل بصورته، وحمل رسالة النبي ﷺ إلى هرقل؟','دحية الكلبي','من سادات قضاعة'],
+  ['د','ديني','نبي وملك من بني إسرائيل أُلين له الحديد وأُوتي الزبور وسبّحت معه الجبال؟','داود','والد سليمان عليهما السلام'],
+  ['د','جغرافي','مضيق تركي يفصل أوروبا عن آسيا ويربط بحر إيجة ببحر مرمرة وعُرف قديماً بهيليسبونت؟','الدردنيل','شهد حملة غاليبولي'],
+  ['د','جغرافي','نهر أوروبي كبير ينبع من الغابة السوداء بألمانيا ويصب في البحر الأسود عابراً عشر دول؟','الدانوب','يمر بفيينا وبودابست وبلغراد'],
+  ['د','أدبي','شاعر عباسي من حمص اسمه عبد السلام بن رغبان، اشتُهر برثائه الغريب لزوجته؟','ديك الجن','ديك الجن الحمصي'],
+  ['د','أدبي','شاعر عباسي جريء اشتُهر بقصيدته التائية في نقد الملوك والخلفاء وسكن جنوب العراق؟','دعبل الخزاعي','دعبل بن علي الخزاعي'],
+  ['د','عام','فيلسوف وعالم رياضيات فرنسي أسّس الهندسة التحليلية وقال «أنا أفكر إذن أنا موجود»؟','ديكارت','رينيه ديكارت'],
+  ['د','عام','عالم إنجليزي واضع النظرية الذرية الحديثة وأول من وصف عمى الألوان علمياً؟','دالتون','جون دالتون'],
+  ['ذ','ديني','أول معركة بحرية كبرى للمسلمين سنة 34 هـ انتصروا فيها على الأسطول البيزنطي؟','ذات الصواري','كثرت فيها صواري السفن'],
+  ['ذ','ديني','نبي ورد ذكره في سورتي الأنبياء وص ووُصف بأنه من الصابرين؟','ذو الكفل','أحد أنبياء بني إسرائيل'],
+  ['ذ','جغرافي','مدينة ومحافظة يمنية مرتفعة جنوب صنعاء وتُعد من أعرق المراكز التاريخية في اليمن؟','ذمار','ترتفع نحو 2400 متر'],
+  ['ذ','جغرافي','بئر وموقع تاريخي قرب مكة المكرمة كان النبي ﷺ يبيت به ويغتسل قبل دخولها؟','ذو طوى','وردت في صحيح البخاري'],
+  ['ذ','أدبي','شاعر أموي اسمه غيلان بن عقبة وُصف بخاتمة الشعراء وأشعر الناس في وصف الصحراء؟','ذو الرمة','ارتبط اسمه بميّة'],
+  ['ذ','أدبي','اللقب الشهير الذي عُرف به الوزير والأديب الأندلسي لسان الدين بن الخطيب؟','ذو الوزارتين','وزير السيف والقلم'],
+  ['ذ','عام','آلة فلكية قديمة من حلقات معدنية متقاطعة لقياس إحداثيات النجوم؟','ذات الحلق','استخدمها بطليموس والبتاني'],
+  ['ذ','عام','حيوان جرابي لاحم مخطط الظهر انقرض رسمياً من أستراليا عام 1936؟','ذئب تسماني','كان يُعرف بنمر تسمانيا'],
+  ['ر','ديني','الصحابي الذي أُرسل إلى رستم قائد الفرس قبل القادسية وقال مقولته الخالدة عن إخراج العباد؟','ربعي بن عامر','من رموز الخطابة الإسلامية'],
+  ['ر','ديني','اسم خازن الجنة المذكور في الآثار الإسلامية؟','رضوان','غير مالك خازن النار'],
+  ['ر','جغرافي','أشهر هضاب التيبوي الصخرية المسطحة بين فنزويلا والبرازيل وغيانا؟','رورايما','ألهمت رواية العالم المفقود'],
+  ['ر','جغرافي','أكبر ميناء في أوروبا يقع في هولندا عند مصب نهري الراين والميز؟','روتردام','مركز الشحن البحري الأوروبي'],
+  ['ر','أدبي','أديب مصري كبير ألّف «وحي القلم» و«تاريخ آداب العرب» و«إعجاز القرآن»؟','الرافعي','مصطفى صادق الرافعي'],
+  ['ر','أدبي','شاعر وفيلسوف وصوفي ألّف ملحمة «المثنوي» في قونية؟','الرومي','جلال الدين الرومي'],
+  ['ر','عام','فيزيائي ألماني اكتشف الأشعة السينية عام 1895 ونال أول نوبل في الفيزياء؟','رونتغن','فيلهلم كونراد رونتغن'],
+  ['ر','عام','عالم أمريكي وضع مقياساً لوغاريتمياً لقياس قوة الزلازل عام 1935؟','ريختر','تشارلز ريختر'],
+  ['ز','ديني','كاتب الوحي الأنصاري الذي كلّفه أبو بكر وعثمان بجمع القرآن الكريم؟','زيد بن ثابت','أفرض الأمة'],
+  ['ز','ديني','الصحابي الوحيد الذي ذُكر اسمه صريحاً في القرآن الكريم غير الأنبياء؟','زيد بن حارثة','ورد في سورة الأحزاب'],
+  ['ز','جغرافي','رابع أطول نهر في أفريقيا تقع عليه شلالات فيكتوريا المهيبة؟','زامبيزي','يصب في المحيط الهندي'],
+  ['ز','جغرافي','أرخبيل تنزاني تاريخي في المحيط الهندي عُرف بجزيرة التوابل وكان عاصمةً لسلطنة عُمان؟','زنجبار','يضم جزيرتي أونغوجا وبيمبا'],
+  ['ز','أدبي','إمام لغوي ومفسّر خوارزمي لُقّب بجار الله وألّف «الكشاف» و«أساس البلاغة»؟','الزمخشري','محمود بن عمر الزمخشري'],
+  ['ز','أدبي','شاعر جاهلي حكيم صاحب معلقة «أمن أم أوفى» ومدح هرم بن سنان؟','زهير بن أبي سلمى','اشتهر بالحوليات'],
+  ['ز','عام','معدن أحمر قانٍ يُعد الخام الرئيسي لاستخراج الزئبق؟','الزنجفر','كبريتيد الزئبق'],
+  ['ز','عام','جراح وطبيب أندلسي من قرطبة ألّف «التصريف» واخترع مئات الأدوات الجراحية؟','الزهراوي','أبو القاسم خلف بن عباس'],
+  ['س','ديني','سيد الأوس الذي اهتزّ لموته عرش الرحمن وحكم في بني قريظة؟','سعد بن معاذ','أسلم على يد مصعب بن عمير'],
+  ['س','ديني','الصحابي الفارسي الذي أشار على النبي ﷺ بحفر الخندق حول المدينة؟','سلمان الفارسي','قال عنه النبي منا آل البيت'],
+  ['س','جغرافي','الاسم العربي والتاريخي القديم لجزيرة سريلانكا؟','سرنديب','وردت في كتب الرحالة'],
+  ['س','جغرافي','أرخبيل يمني فريد في المحيط الهندي يشتهر بشجرة دم الأخوين؟','سقطرى','موقع تراث عالمي'],
+  ['س','أدبي','إمام النحاة تلميذ الخليل بن أحمد ومؤلف أقدم مرجع شامل للنحو عُرف بـ«الكتاب»؟','سيبويه','عمرو بن عثمان'],
+  ['س','أدبي','مؤرخ وعالم مصري في القرن التاسع الهجري ألّف الموسوعة الضخمة «الضوء اللامع»؟','السخاوي','تلميذ ابن حجر العسقلاني'],
+  ['س','عام','انفجار نجمي هائل في نهاية عمر نجم ضخم يفوق ضوؤه مجرّة كاملة مؤقتاً؟','سوبرنوفا','يُعرف بالمستعر الأعظم'],
+  ['س','عام','عنصر لافلزي شبه موصل عدده الذري 34 يُستخدم في الخلايا الضوئية وصناعة الزجاج؟','سيلينيوم','رمزه الكيميائي Se'],
+  ['ش','ديني','أحد قادة فتح الشام وولّاه أبو بكر على جند الأردن واستمر حتى طاعون عمواس؟','شرحبيل بن حسنة','من كتاب الوحي'],
+  ['ش','ديني','نبي أُرسل إلى أهل مدين وعُرف بـ«خطيب الأنبياء» لدعوته لإيفاء الكيل والميزان؟','شعيب','وردت قصته في الأعراف وهود'],
+  ['ش','جغرافي','أرخبيل جزر اسكتلندي ناءٍ في أقصى شمال المملكة المتحدة بين الأطلسي وبحر الشمال؟','شتلاند','قريب من جزر فارو والنرويج'],
+  ['ش','جغرافي','نهر يتكون من التقاء نهري دجلة والفرات عند القرنة جنوب العراق ويصب في الخليج العربي؟','شط العرب','طوله نحو 195 كم'],
+  ['ش','أدبي','شاعر صعلوك جاهلي صاحب «لامية العرب» التي مطلعها «أقيموا بني أمي صدور مطيكم»؟','الشنفرى','ثابت بن أوس الأزدي'],
+  ['ش','أدبي','إمام قراءات أندلسي ضرير نظم منظومة «حرز الأماني ووجه التهاني» في القراءات السبع؟','الشاطبي','القاسم بن فيره الشاطبي'],
+  ['ش','عام','مصطلح سياسي يعني التعصب الأعمى والمتطرف للوطن نُسب لجندي من عصر نابليون؟','شوفينية','نسبةً إلى نيكولا شوفان'],
+  ['ش','عام','إمبراطور صيني أول وحّد الصين وبدأ بناء السور العظيم وبُني له جيش التيراكوتا؟','شي هوانغ تي','تشين شي هوانغ'],
+  ['ص','ديني','صحابي ترك ماله لقريش ليهاجر فنزلت فيه «ومن الناس من يشري نفسه ابتغاء مرضاة الله»؟','صهيب الرومي','قال له النبي ربح البيع أبا يحيى'],
+  ['ص','ديني','السلطان الأيوبي الذي حرّر القدس عام 583 هـ بعد معركة حطين؟','صلاح الدين الأيوبي','ناصر الدين يوسف بن أيوب'],
+  ['ص','جغرافي','أكبر جزيرة في البحر الأبيض المتوسط ومركز إشعاع علمي في عهد الإدريسي؟','صقلية','عاصمتها باليرمو'],
+  ['ص','جغرافي','عاصمة بلغاريا التاريخية الواقعة غرب البلاد عند سفح جبل فيتوشا؟','صوفيا','إحدى أقدم عواصم أوروبا'],
+  ['ص','أدبي','شاعر عباسي من أنطاكية عُرف بشعر الروضيات والزهريات في حلب؟','الصنوبري','أحمد بن محمد الضبي'],
+  ['ص','أدبي','مؤرخ وأديب دمشقي صاحب الموسوعة الضخمة «الوافي بالوفيات» في التراجم؟','الصفدي','صلاح الدين خليل بن أيبك'],
+  ['ص','عام','لوحة حجرية أثرية مصرية تؤرخ لتوحيد مصر العليا والسفلى في عهد الأسرة الأولى؟','صلاية نارمر','تُحفظ بالمتحف المصري'],
+  ['ص','عام','أقدم معجم عربي رتّب المفردات حسب أواخر الكلمات (باب القافية) وألّفه الجوهري؟','الصحاح','تاج اللغة وصحاح العربية'],
+  ['ض','ديني','فارس شاعر من بني أسد شهد حروب الردة وفتوحات الشام واشتُهر بشجاعته في اليرموك؟','ضرار بن الأزور','من فرسان صدر الإسلام'],
+  ['ض','ديني','سورة مكية قصيرة تبدأ بقسم بالوقت النهاري وتطمئن النبي ﷺ بقوله «ما ودعك ربك وما قلى»؟','الضحى','السورة رقم 93'],
+  ['ض','جغرافي','ميناء تاريخي على الساحل الشمالي الغربي للبحر الأحمر في السعودية؟','ضبا','تلقب بدرة الشمال'],
+  ['ض','جغرافي','محافظة يمنية جبلية تقع بين تعز وإب ولحج؟','الضالع','عاصمتها مدينة الضالع'],
+  ['ض','أدبي','راوية ولغوي كوفي جامع ديوان «المفضليات» المختار من عيون الشعر الجاهلي؟','الضبي','المفضل بن محمد الضبي'],
+  ['ض','أدبي','مصطلح نقدي وعروضي يُطلق على مخالفة الشاعر قاعدة نحوية أو صرفية لإقامة الوزن؟','ضرورة شعرية','مقيدة بضوابط عند النقاد'],
+  ['ض','عام','ظاهرة حيوية وفيزيائية ينتقل فيها المذيب عبر غشاء شبه منفذ من التركيز الأقل للأعلى؟','ضغط اسموزي','أساس امتصاص الجذور للماء'],
+  ['ض','عام','القوة التي يؤثر بها وزن عمود الهواء على وحدة المساحة وتُقاس بالباسكال أو المليبار؟','ضغط جوي','يُقاس بجهاز البارومتر'],
+  ['ط','ديني','أحد العشرة المبشرين بالجنة لُقّب بالخير والفياض ووقى النبي ﷺ بيده يوم أحد؟','طلحة بن عبيد الله','استشهد يوم الجمل'],
+  ['ط','ديني','قائد مسلم عبر المضيق سنة 92 هـ فاتحاً الأندلس وسُمي الجبل باسمه؟','طارق بن زياد','معركة وادي لكة'],
+  ['ط','جغرافي','إقليم تاريخي جبلي جنوب بحر قزوين في إيران نُسب إليه المؤرخ الطبري؟','طبرستان','تُعرف اليوم بمازندران'],
+  ['ط','جغرافي','عاصمة أوزبكستان وأكبر مدينة في آسيا الوسطى على طريق الحرير؟','طشقند','تعني المدينة الحجرية'],
+  ['ط','أدبي','أديب ووزير وشاعر عباسي صاحب رائعة «لامية العجم»؟','الطغرائي','مؤيد الدين الطغرائي'],
+  ['ط','أدبي','شاعر جاهلي شاب صاحب معلقة «لخولة أطلال» ومات في السادسة والعشرين؟','طرفة بن العبد','من بني بكر بن وائل'],
+  ['ط','عام','علم خرائطي وهندسي يُعنى برسم تضاريس الأرض وخطوط الارتفاع الكنتورية؟','طبوغرافيا','وصف المكان باليونانية'],
+  ['ط','عام','مرض وبائي تاريخي يُعرف بالموت الأسود تسببه بكتيريا يرسينيا؟','طاعون','فتك بنحو ثلث سكان أوروبا'],
+  ['ظ','ديني','لفظ جاهلي محرم يشبه فيه الرجل زوجته بمحارمه نزلت في كفارته أوائل سورة المجادلة؟','الظهار','بعد شكوى خولة بنت ثعلبة'],
+  ['ظ','ديني','مصطلح قرآني وفقهي يطلق على أخذ المال بالباطل أو وضع الشيء في غير موضعه؟','الظلم','الظلم ظلمات يوم القيامة'],
+  ['ظ','جغرافي','إقليم ومحافظة بجنوب سلطنة عُمان تشتهر باللبان وموسم الخريف الاستوائي؟','ظفار','حاضرتها صلالة'],
+  ['ظ','جغرافي','محافظة في شمال غرب سلطنة عُمان على حدود الإمارات حاضرتها ولاية عبري؟','الظاهرة','تشتهر بآثار بات الأثرية'],
+  ['ظ','أدبي','شاعر فاطمي مصري لُقّب بشاعر الإسكندرية وبرع في الوصف والحماسة؟','ظافر الحداد','من شعراء القرن السادس الهجري'],
+  ['ظ','أدبي','في النحو العربي، اسم منصوب يدل على زمان أو مكان وقوع الفعل ويُسمّى المفعول فيه؟','الظرف','ينقسم إلى زمان ومكان'],
+  ['ظ','عام','الاسم العربي الفصيح لذكر النعام وتكثر مقارنته بالنوق السريعة في الشعر الجاهلي؟','الظليم','ورد في معلقة لبيد'],
+  ['ظ','عام','المنطقة المعتمة التي يحجب فيها القمر أو الأرض ضوء الشمس أثناء الكسوف أو الخسوف؟','ظل','تشمل الظل وشبه الظل'],
+  ['ع','ديني','صحابي من السابقين الأولين بُشّر بأن «الفئة الباغية» هي التي تقتله؟','عمار بن ياسر','استشهد بصفين سنة 37 هـ'],
+  ['ع','ديني','رابع الخلفاء الراشدين وصاحب الفقه والشجاعة وابن عم النبي ﷺ؟','علي بن أبي طالب','توفي بالكوفة سنة 40 هـ'],
+  ['ع','جغرافي','ميناء إسلامي تاريخي على البحر الأحمر جنوب مصر كان معبر الحجاج والتجارة إلى جدة والهند؟','عيذاب','اندثر في أواخر العصر المملوكي'],
+  ['ع','جغرافي','مدينة ساحلية جزائرية عريقة شرق البلاد عُرفت قديماً باسم «هيبون»؟','عنابة','لقّبت ببونة العتيقة'],
+  ['ع','أدبي','شاعر صعلوك جاهلي اشتهر بإغاثة الفقراء حتى لُقّب بـ«عروة الصعاليك»؟','عروة بن الورد','من قبيلة عبس'],
+  ['ع','أدبي','شاعر أموي من مكة عُدّ زعيم الغزل الصريح في الشعر العربي؟','عمر بن أبي ربيعة','من بني مخزوم'],
+  ['ع','عام','الوحدة الخلوية الأساسية في الجهاز العصبي المسؤولة عن نقل الإشارات الكهروكيميائية؟','عصبون','خلية عصبية'],
+  ['ع','عام','بوابة بابلية أثرية مشهورة بالآجر الأزرق المزجّج محفوظة في متحف بيرغامون ببرلين؟','عشتار','بُنيت في عهد نبوخذنصر الثاني'],
+  ['غ','ديني','لقب الصحابي حنظلة بن أبي عامر الذي استشهد يوم أحد وقد خرج جنباً؟','غسيل الملائكة','من شهداء الأنصار'],
+  ['غ','ديني','اسم إحدى السور المكية التي تبدأ بـ«حم» وتُسمى أيضاً سورة المؤمن؟','غافر','السورة رقم 40'],
+  ['غ','جغرافي','مدينة واحية ليبية تاريخية مدرجة باليونسكو تُلقّب بلؤلؤة الصحراء؟','غدامس','قرب مثلث ليبيا وتونس والجزائر'],
+  ['غ','جغرافي','صحراء قارية شاسعة باردة شتاءً تمتد بين شمال الصين وجنوب منغوليا؟','غوبي','موطن الجمل ذي السنامين'],
+  ['غ','أدبي','فيلسوف وفقيه شافعي لُقّب بحجة الإسلام وألّف «إحياء علوم الدين» و«تهافت الفلاسفة»؟','الغزالي','أبو حامد الغزالي'],
+  ['غ','أدبي','الرسالة الخيالية الشهيرة لأبي العلاء المعري التي يصف فيها رحلة خيالية في الآخرة؟','الغفران','رسالة الغفران'],
+  ['غ','عام','أحد أشكال الكربون المتآصلة، موصل للكهرباء ويُستخدم في أقلام الرصاص؟','غرافيت','تُستخرج منه رقائق الجرافين'],
+  ['غ','عام','عالم فلك وفيزياء إيطالي يُعد أبا العلم الحديث ورصد أقمار المشتري الأربعة الكبرى؟','غاليليو','غاليليو غاليلي'],
+  ['ف','ديني','الصحابية الجليلة أم الإمام علي بن أبي طالب، أسلمت بمكة وهاجرت للمدينة؟','فاطمة بنت أسد','كفلت النبي ﷺ صغيراً'],
+  ['ف','ديني','سورة مدنية تتحدث عن صلح الحديبية وبدأت ببشارة «إنا فتحنا لك فتحاً مبيناً»؟','الفتح','السورة رقم 48'],
+  ['ف','جغرافي','وادٍ خصب وتاريخي في آسيا الوسطى تتقاسمه أوزبكستان وطاجيكستان وقيرغيزستان؟','فرغانة','في حوض نهر سيحون'],
+  ['ف','جغرافي','مدينة إيطالية عريقة على نهر أرنو تُعد مهد عصر النهضة الأوروبية؟','فلورنسا','موطن ميديتشي وليوناردو'],
+  ['ف','أدبي','فيلسوف وموسوعي مسلم لُقّب بالمعلم الثاني بعد أرسطو؟','الفارابي','صاحب المدينة الفاضلة'],
+  ['ف','أدبي','شاعر أموي من فرسان النقائض اسمه همام بن غالب اشتهر بالفخر ببني تميم؟','الفرزدق','توفي في البصرة سنة 110 هـ'],
+  ['ف','عام','جسيم أولي عديم الكتلة يمثل كَمّ الضوء والإشعاع الكهرومغناطيسي؟','فوتون','الوحدة الكمومية للضوء'],
+  ['ف','عام','عالم فيزياء بريطاني اكتشف الحث الكهرومغناطيسي والتحليل الكهربائي في القرن 19؟','فاراداي','مايكل فاراداي'],
+  ['ق','ديني','تابعي بصري ضرير من كبار المفسّرين والمحدّثين مضرب المثل في الحفظ؟','قتادة بن دعامة','توفي سنة 118 هـ'],
+  ['ق','ديني','مفسّر أندلسي شهير صاحب التفسير الفقهي الكبير «الجامع لأحكام القرآن»؟','القرطبي','أبو عبد الله محمد بن أحمد'],
+  ['ق','جغرافي','مدينة تاريخية وسط الأناضول التركي كانت عاصمة سلاجقة الروم؟','قونية','عاش فيها جلال الدين الرومي'],
+  ['ق','جغرافي','أكبر بحيرة داخلية مغلقة في العالم من حيث المساحة وتحدها خمس دول؟','قزوين','بحر قزوين'],
+  ['ق','أدبي','ناقد عباسي من أوائل مؤسسي النقد المنهجي صاحب كتاب «نقد الشعر»؟','قدامة بن جعفر','من أعلام القرن الرابع الهجري'],
+  ['ق','أدبي','موسوعي مصري مملوكي ألّف «صبح الأعشى في صناعة الإنشا» في أربعة عشر مجلداً؟','القلقشندي','أحمد بن علي القلقشندي'],
+  ['ق','عام','بقية نجمية كثيفة خافتة تتشكل بعد موت نجم متوسط الكتلة كالشمس؟','قزم أبيض','بحجم الأرض وكتلة الشمس تقريباً'],
+  ['ق','عام','معدن فلزي رمزه Sn يدخل مع النحاس في صناعة سبيكة البرونز؟','قصدير','يُستخدم أيضاً في اللحام'],
+  ['ك','ديني','أحد الثلاثة الذين خُلّفوا في غزوة تبوك وأنزل الله توبتهم في سورة التوبة؟','كعب بن مالك','شاعر الأنصار'],
+  ['ك','ديني','شاعر مخضرم أسلم وألقى قصيدة «بانت سعاد» أمام النبي ﷺ فأهداه بردته؟','كعب بن زهير','ابن زهير بن أبي سلمى'],
+  ['ك','جغرافي','شبه جزيرة بركانية نائية أقصى شرق روسيا تضم عشرات البراكين النشطة؟','كامتشاتكا','بين بحر أوخوتسك والهادئ'],
+  ['ك','جغرافي','أعلى جبل مستقل في قارة أفريقيا، بركان خامد مكلل بالثلوج في تنزانيا؟','كليمنجارو','يرتفع 5895 متراً'],
+  ['ك','أدبي','شاعر أموي من أبرز شعراء الغزل العذري اشتُهر بارتباط اسمه بمحبوبته الخزاعية؟','كثير عزة','كثير بن عبد الرحمن'],
+  ['ك','أدبي','شاعر أموي كوفي اشتهر بديوانه الشعري المعروف بـ«الهاشميات»؟','الكميت','الكميت بن زيد الأسدي'],
+  ['ك','عام','عالم فلك ألماني واضع القوانين الثلاثة لحركة الكواكب في مدارات إهليلجية؟','كبلر','يوهانس كبلر'],
+  ['ك','عام','فيزيائي بريطاني واضع مقياس الحرارة المطلق المسمّى باسمه؟','كلفن','اللورد كلفن'],
+  ['ل','ديني','إمام أهل مصر وفقيهها المعاصر للإمام مالك قال عنه الشافعي: الليث أفقه من مالك؟','الليث بن سعد','توفي بالفسطاط سنة 175 هـ'],
+  ['ل','ديني','حكيم صالح سُمّيت باسمه سورة كاملة في القرآن تضم وصاياه البليغة لابنه؟','لقمان','السورة رقم 31'],
+  ['ل','جغرافي','مدينة سويسرية على بحيرة جنيف شهدت معاهدة 1923 وتضم مقر اللجنة الأولمبية؟','لوزان','في سويسرا الناطقة بالفرنسية'],
+  ['ل','جغرافي','دولة أوروبية على بحر البلطيق عاصمتها فيلنيوس؟','ليتوانيا','إحدى دول البلطيق الثلاث'],
+  ['ل','أدبي','شاعر مخضرم صاحب معلقة «عفت الديار محلها فمقامها» وكفّ عن الشعر بعد إسلامه؟','لبيد بن ربيعة','عمّر طويلاً'],
+  ['ل','أدبي','وزير وأديب ومؤرخ أندلسي من غرناطة لُقّب بذي الوزارتين وألّف «الإحاطة»؟','لسان الدين بن الخطيب','صاحب الموشح جادك الغيث'],
+  ['ل','عام','حجر كريم أزرق عميق استُخرج من أفغانستان لإنتاج صبغة الألترامارين النادرة؟','لازورد','استخدمه فنانو عصر النهضة'],
+  ['ل','عام','أخف فلز في الجدول الدوري ويُستخدم في صناعة البطاريات الحديثة؟','ليثيوم','عدده الذري 3'],
+  ['م','ديني','أول سفير في الإسلام بعثه النبي ﷺ إلى يثرب بعد بيعة العقبة الأولى؟','مصعب بن عمير','استشهد يوم أحد'],
+  ['م','ديني','أحد الأئمة الأربعة وإمام دار الهجرة وصاحب «الموطأ» أقدم كتب الحديث والفقه المنهجية؟','مالك بن أنس','توفي بالمدينة سنة 179 هـ'],
+  ['م','جغرافي','مضيق بحري حيوي يفصل شبه جزيرة الملايو عن جزيرة سومطرة الإندونيسية؟','ملقا','شريان التجارة بين الهند والصين'],
+  ['م','جغرافي','عاصمة الفلبين الكبرى المطلة على خليج في جزيرة لوزون؟','مانيلا','من أكثر المدن كثافة سكانية'],
+  ['م','أدبي','شاعر وفيلسوف عباسي ضرير من معرة النعمان ألّف «رسالة الغفران» و«اللزوميات»؟','المعري','أبو العلاء المعري'],
+  ['م','أدبي','شاعر عباسي من أعظم شعراء العربية وُلّي المديح في بلاط سيف الدولة بحلب؟','المتنبي','أبو الطيب أحمد بن الحسين'],
+  ['م','عام','كيميائي روسي وضع الجدول الدوري الأول للعناصر عام 1869؟','مندلييف','ديمتري مندلييف'],
+  ['م','عام','عالم فيزياء إسكتلندي صاغ المعادلات الأربع الموحدة للكهرباء والمغناطيسية؟','ماكسويل','جيمس كليرك ماكسويل'],
+  ['ن','ديني','الصحابي الذي أوقع الفرقة بين قريش وغطفان وبني قريظة سراً في غزوة الأحزاب؟','نعيم بن مسعود','من دهاء العرب في الحرب'],
+  ['ن','ديني','نبي أُرسل إلى قومه فلبث فيهم ألف سنة إلا خمسين عاماً يدعوهم؟','نوح','أول أولي العزم'],
+  ['ن','جغرافي','أصغر دولة جزيرية مستقلة في العالم مساحةً وتقع في المحيط الهادئ؟','ناورو','مساحتها نحو 21 كم² فقط'],
+  ['ن','جغرافي','عاصمة كينيا الواقعة على هضبة مرتفعة قرب خط الاستواء؟','نيروبي','المدينة الخضراء في الشمس'],
+  ['ن','أدبي','أديب وصوفي من القرن الرابع الهجري صاحب كتاب «المواقف والمخاطبات»؟','النفري','كلما اتسعت الرؤية ضاقت العبارة'],
+  ['ن','أدبي','شاعر جاهلي كانت تُضرب له قبة من أدم بسوق عكاظ ويُحكّم بين الشعراء؟','النابغة الذبياني','زياد بن معاوية'],
+  ['ن','عام','جسيم دون ذري متعادل كهربائياً اكتشفه جيمس شادويك عام 1932؟','نيوترون','يوجد داخل نواة الذرة'],
+  ['ن','عام','غاز يشكل نحو 78% من الغلاف الجوي للأرض وهو أساسي في الأحماض الأمينية؟','نيتروجين','رمزه الكيميائي N'],
+  ['ه','ديني','تابعي يمني دوّن «الصحيفة الصحيحة» أقدم مدوّنة حديثية مستقلة وصلتنا؟','همام بن منبه','روى عن أبي هريرة'],
+  ['ه','ديني','إمبراطور بيزنطة الذي وصله كتاب النبي ﷺ وسأل أبا سفيان عن صفاته في الشام؟','هرقل','القرن السابع الميلادي'],
+  ['ه','جغرافي','مدينة إيرانية تاريخية غرب البلاد كانت عاصمة الميديين باسم إكباتانا؟','همدان','فيها قبر ابن سينا'],
+  ['ه','جغرافي','مضيق مائي استراتيجي يفصل بين إيران وعُمان ويربط الخليج العربي بخليج عُمان؟','هرمز','أهم ممر بحري للنفط عالمياً'],
+  ['ه','أدبي','مبتكر فن المقامات في الأدب العربي وبطل مقاماته عيسى بن هشام؟','الهمذاني','بديع الزمان الهمذاني'],
+  ['ه','أدبي','الشاعر الإغريقي الضرير المنسوبة إليه الملحمتان الخالدتان «الإلياذة» و«الأوديسة»؟','هوميروس','حجر الأساس للأدب الأوروبي'],
+  ['ه','عام','عالم فلك أمريكي أثبت تمدد الكون وسُمّي أشهر تلسكوب فضائي باسمه؟','هابل','إدوين هابل'],
+  ['ه','عام','أخف عنصر كيميائي في الكون وأكثرها وفرة في النجوم والمجرات؟','هيدروجين','عدده الذري 1'],
+  ['و','ديني','ابن عم خديجة الذي أخبر النبي ﷺ بالناموس الأكبر حين بدء الوحي؟','ورقة بن نوفل','توفي في مطلع البعثة'],
+  ['و','ديني','مؤرخ إسلامي مبكر من أهل المدينة ألّف كتاب «المغازي» ومن أقدم من دوّن السيرة؟','الواقدي','محمد بن عمر الواقدي'],
+  ['و','جغرافي','مدينة أثرية موريتانية مدرجة باليونسكو كانت محطة قوافل عريقة نحو تمبكتو؟','وادان','في ولاية آدرار'],
+  ['و','جغرافي','عاصمة بولندا الواقعة على نهر فيستولا وأُعيد بناؤها بعد الحرب العالمية الثانية؟','وارسو','مسقط رأس شوبان'],
+  ['و','أدبي','أميرة وشاعرة أندلسية اشتهرت بصالونها الأدبي بقرطبة وقصتها مع ابن زيدون؟','ولادة بنت المستكفي','من سلالة بني أمية'],
+  ['و','أدبي','أديب عباسي شهير ألّف كتاب «الموشّى» في آداب الظرف والظرفاء؟','الوشاء','أبو الطيب محمد بن إسحاق'],
+  ['و','عام','قط بري لاحم يتميز بذيل قصير وخصلتي شعر سوداوين على طرفي أذنيه؟','وشق','يعرف بالإنجليزية Lynx'],
+  ['و','عام','وحدة قياس القدرة في النظام الدولي سُمّيت تيمناً بمطوّر المحرك البخاري؟','واط','جيمس واط'],
+  ['ي','ديني','إمام محدّث بغدادي من كبار أئمة الجرح والتعديل ورفيق الإمام أحمد بن حنبل؟','يحيى بن معين','توفي بالمدينة سنة 233 هـ'],
+  ['ي','ديني','نبي أُرسل إلى أهل نينوى في العراق ولبث في بطن الحوت فسبّح بالتسبيح الشهير؟','يونس','ذو النون عليه السلام'],
+  ['ي','جغرافي','شبه جزيرة في جنوب شرق المكسيك اشتُهرت بحضارة المايا وفوهة نيزك الديناصورات؟','يوكاتان','تفصل خليج المكسيك عن الكاريبي'],
+  ['ي','جغرافي','عاصمة دولة أرمينيا وإحدى أقدم المدن المأهولة في العالم؟','يريفان','تُلقّب بالمدينة الوردية'],
+  ['ي','أدبي','جغرافي ومؤرخ وأديب ألّف «معجم البلدان» و«معجم الأدباء»؟','ياقوت الحموي','عاش في القرنين 6 و7 هـ'],
+  ['ي','أدبي','أديب ولغوي لبناني من أعلام النهضة العربية ألّف «مجمع البحرين» على نهج المقامات؟','اليازجي','ناصيف اليازجي'],
+  ['ي','عام','حجر كريم أخضر أو أبيض بالغ الصلابة حظي بقداسة فنية في الصين القديمة؟','اليشم','يُعرف عالمياً بالجاد Jade'],
+  ['ي','عام','عنصر كيميائي مشع عدده الذري 92 يُعد الوقود الأساسي في المفاعلات النووية؟','يورانيوم','رمزه الكيميائي U']
+];
+
+const toObj = t => Array.isArray(t)
+  ? { letter: t[0], cat: t[1], q: t[2], a: t[3], note: t[4] || '' }
+  : { letter: t.letter, cat: t.cat || 'عام', q: t.q, a: t.a, note: t.note || '' };
+
+const norm = s => String(s||'').trim().toLowerCase()
+  .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+  .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+  .replace(/[^\u0600-\u06FF0-9a-zA-Z\s]/g,' ').replace(/\s+/g,' ').trim();
+const stripAl = s => s.replace(/^ال(?=\S{2,})/,'').replace(/\sال(?=\S{2,})/g,' ').trim();
+
+function loadBank(){
+  const base = BASE_TUPLES.map(toObj);
+  const seen = new Set(base.map(x => norm(x.q)));
+  try{
+    const ex = JSON.parse(localStorage.getItem('nukhba_pro_extra') || '[]');
+    for(const raw of ex){
+      const o = toObj(raw);
+      if(o.letter && o.q && o.a && !seen.has(norm(o.q))){ base.push(o); seen.add(norm(o.q)); }
+    }
+  }catch{}
+  return base;
+}
+let QUESTIONS = loadBank();
+function saveExtras(){
+  const baseSet = new Set(BASE_TUPLES.map(x => norm(x[2])));
+  const extras = QUESTIONS.filter(x => !baseSet.has(norm(x.q)));
+  localStorage.setItem('nukhba_pro_extra', JSON.stringify(extras));
+}
+
+function lev(a,b){
+  const d = Array.from({length:a.length+1},(_,i)=>[i]);
+  for(let j=1;j<=b.length;j++) d[0][j]=j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++)
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[a.length][b.length];
+}
+function isCorrectAns(inp, q){
+  const u=stripAl(norm(inp)), c=stripAl(norm(q.a));
+  if(!u||u.length<2) return false;
+  if(u===c || (c.length>=4 && u.includes(c) && u.length<=c.length+10)) return true;
+  if(c.length>=5 && lev(u,c)<=1) return true;
+  return false;
+}
+
+/* الصوت */
+let soundOn=true, actx=null;
+function tone(f,d,t='triangle',v=.12,dl=0){
+  if(!soundOn) return;
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=t; o.frequency.setValueAtTime(f,actx.currentTime+dl);
+    g.gain.setValueAtTime(.001,actx.currentTime+dl);
+    g.gain.exponentialRampToValueAtTime(v,actx.currentTime+dl+.015);
+    g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+dl+d);
+    o.connect(g); g.connect(actx.destination); o.start(actx.currentTime+dl); o.stop(actx.currentTime+dl+d+.02);
+  }catch{}
+}
+const sfx={
+  sel:()=>{tone(540,.1);tone(760,.12,'triangle',.11,.06)},
+  ok:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',.13,i*.07)),
+  bad:()=>{tone(210,.18,'sawtooth',.1);tone(155,.26,'sawtooth',.1,.13)},
+  skp:()=>{tone(600,.08,'sine',.09);tone(420,.12,'sine',.08,.06)},
+  rev:()=>{tone(440,.15,'sine',.09);tone(554,.2,'sine',.08,.09)},
+  buzz:()=>tone(880,.16,'square',.11),
+  tick:()=>tone(980,.04,'square',.04),
+  win:()=>[523,659,784,1046,784,1046,1318].forEach((f,i)=>tone(f,.26,'triangle',.13,i*.09))
+};
+const toggleSound=()=>{soundOn=!soundOn;document.getElementById('sndBtn').textContent=soundOn?'🔊':'🔇';toast(soundOn?'تم تشغيل الصوت':'تم كتم الصوت')};
+const toggleFS=()=>!document.fullscreenElement?document.documentElement.requestFullscreen?.():document.exitFullscreen?.();
+
+/* الحالة */
+let S={
+  mode:'ai', aiDiff:'medium', size:5, myTeam:1, timerSec:30, skipLim:5, series:0, cat:'all',
+  round:1, scores:{1:0,2:0}, streaks:{1:0,2:0}, board:[], owners:[], turn:1,
+  sel:null, q:null, skips:{1:5,2:5}, used:[], over:false, winner:0, winPath:[], locked:false, tried:null, hostRev:false
+};
+let tInt=null, tLeft=30, aiT=null, bLtr='', peer=null, conn=null, isHost=false, roomCode='';
+
+const shuffle=a=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+function neighbors(idx, n){
+  const r=Math.floor(idx/n), c=idx%n;
+  const ds=r%2===0?[[0,-1],[0,1],[-1,-1],[-1,0],[1,-1],[1,0]]:[[0,-1],[0,1],[-1,0],[-1,1],[1,0],[1,1]];
+  return ds.map(([dr,dc])=>[r+dr,c+dc]).filter(([nr,nc])=>nr>=0&&nr<n&&nc>=0&&nc<n).map(([nr,nc])=>nr*n+nc);
+}
+function winPath(own, team, n){
+  const q=[], prev=new Map(), vis=new Set();
+  for(let i=0;i<n;i++){
+    const st=team===1?i*n:i;
+    if(own[st]===team){q.push(st);vis.add(st);prev.set(st,null);}
+  }
+  while(q.length){
+    const cur=q.shift(), r=Math.floor(cur/n), c=cur%n;
+    if((team===1&&c===n-1)||(team===2&&r===n-1)){
+      const p=[]; let x=cur; while(x!==null){p.push(x);x=prev.get(x);} return p;
+    }
+    for(const nb of neighbors(cur,n)) if(!vis.has(nb)&&own[nb]===team){vis.add(nb);prev.set(nb,cur);q.push(nb);}
+  }
+  return null;
+}
+function distToWin(own, team, n){
+  const d=Array(n*n).fill(Infinity), pq=[];
+  for(let i=0;i<n;i++){
+    const s=team===1?i*n:i;
+    if(own[s]===team){d[s]=0;pq.push(s)} else if(own[s]===0){d[s]=1;pq.push(s)}
+  }
+  while(pq.length){
+    let bi=0; for(let i=1;i<pq.length;i++) if(d[pq[i]]<d[pq[bi]]) bi=i;
+    const u=pq.splice(bi,1)[0], r=Math.floor(u/n), c=u%n;
+    if((team===1&&c===n-1)||(team===2&&r===n-1)) return d[u];
+    for(const nb of neighbors(u,n)){
+      if(own[nb]!==0&&own[nb]!==team) continue;
+      const nd=d[u]+(own[nb]===team?0:1);
+      if(nd<d[nb]){d[nb]=nd;pq.push(nb)}
+    }
+  }
+  return 99;
+}
+function bestAIHex(){
+  const n=S.size, emp=[];
+  for(let i=0;i<n*n;i++) if(S.owners[i]===0) emp.push(i);
+  if(!emp.length) return null;
+  if(S.aiDiff==='easy'&&Math.random()<.65) return emp[Math.floor(Math.random()*emp.length)];
+  const bdM=distToWin(S.owners,2,n), bdO=distToWin(S.owners,1,n), mid=(n-1)/2;
+  const sc=emp.map(idx=>{
+    const m=[...S.owners];m[idx]=2; const o=[...S.owners];o[idx]=1;
+    const w=winPath(m,2,n)?100:0, bl=winPath(o,1,n)?80:0;
+    const gM=bdM-distToWin(m,2,n), gO=bdO-distToWin(o,1,n);
+    const r=Math.floor(idx/n), c=idx%n;
+    const wb=S.aiDiff==='elite'?1.55:S.aiDiff==='hard'?1.25:.75;
+    return {idx,v:w+bl+gM*2.1+gO*wb*2+(.3-(Math.abs(r-mid)+Math.abs(c-mid))*.06)+Math.random()*.1};
+  }).sort((a,b)=>b.v-a.v);
+  return S.aiDiff==='medium'?sc[Math.floor(Math.random()*Math.min(3,sc.length))].idx:sc[0].idx;
+}
+
+function drawHexSVG(svgId, letters, owners, n, selIdx, wPath, interactive){
+  const svg=document.getElementById(svgId);
+  const R=n===3?68:47, W=Math.sqrt(3)*R;
+  const totalW=(n-0.5)*W+2*R, totalH=(n-1)*1.5*R+2*R;
+  const ox=(interactive?300:140)-(totalW/2)+R, oy=(interactive?246:115)-(totalH/2)+R;
+  const pts=(cx,cy,rad)=>Array.from({length:6},(_,i)=>{const a=(60*i-30)*Math.PI/180;return `${(cx+rad*Math.cos(a)).toFixed(1)},${(cy+rad*Math.sin(a)).toFixed(1)}`}).join(' ');
+  const topY=oy-R-16, botY=oy+(n-1)*1.5*R+R+6, lftX=ox-W/2-18, rgtX=ox+(n-0.5)*W+W/2-10;
+  let h=`<defs>
+    <linearGradient id="ge${svgId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#482ca3"/><stop offset="100%" stop-color="#221254"/></linearGradient>
+    <linearGradient id="g1${svgId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ff4ff"/><stop offset="100%" stop-color="#007bbf"/></linearGradient>
+    <linearGradient id="g2${svgId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff69b4"/><stop offset="100%" stop-color="#b50d60"/></linearGradient>
+  </defs>`;
+  if(interactive){
+    h+=`<rect x="${ox-R}" y="${topY}" width="${totalW}" height="10" rx="5" fill="#ff2e93"/>
+        <rect x="${ox-R}" y="${botY}" width="${totalW}" height="10" rx="5" fill="#ff2e93"/>
+        <rect x="${lftX}" y="${oy-R+6}" width="10" height="${totalH-12}" rx="5" fill="#00e5ff"/>
+        <rect x="${rgtX}" y="${oy-R+6}" width="10" height="${totalH-12}" rx="5" fill="#00e5ff"/>
+        <text x="300" y="${topY-8}" text-anchor="middle" fill="#ff94ca" font-size="13" font-weight="800" font-family="Cairo">▲ المرجاني (أعلى ↔ أسفل) ▲</text>
+        <text x="300" y="${botY+26}" text-anchor="middle" fill="#ff94ca" font-size="13" font-weight="800" font-family="Cairo">▼ المرجاني ▼</text>`;
+  }
+  for(let i=0;i<n*n;i++){
+    const r=Math.floor(i/n), c=i%n;
+    const cx=ox+c*W+(r%2===1?W/2:0), cy=oy+r*1.5*R;
+    const ow=owners[i]||0;
+    const fill=ow===1?`url(#g1${svgId})`:ow===2?`url(#g2${svgId})`:`url(#ge${svgId})`;
+    const st=ow===1?'#d2fbff':ow===2?'#ffc4e3':'rgba(255,255,255,.32)';
+    const tc=ow===1?'#041a2b':ow===2?'#fff':'#fff5d1';
+    const cls=`hcell${selIdx===i?' sel':''}${wPath.includes(i)?' win':''}`;
+    const fs=interactive?(n===3?42:30):18;
+    h+=`<g class="${cls}" ${interactive?`onclick="clickHex(${i})"`:''}>
+      <polygon class="hpoly" points="${pts(cx,cy,R-2)}" fill="${fill}" stroke="${st}" stroke-width="${interactive?2.6:1.5}"/>
+      <polygon points="${pts(cx,cy-1.5,R-8)}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2" pointer-events="none"/>
+      <text class="hltr" x="${cx}" y="${cy+2}" fill="${tc}" style="font-size:${fs}px">${letters[i]||''}</text>
+    </g>`;
+  }
+  svg.innerHTML=h;
+}
+
+function renderMiniPreview(){
+  const ltrs=['ا','ب','ج','د','ر','س','ق','م','ن'];
+  const owns=[1,0,2,1,1,2,0,0,2];
+  drawHexSVG('heroMiniSvg',ltrs,owns,3,-1,[],false);
+}
+
+/* التنقل */
+const showScreen=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')};
+const goHome=()=>{stopT();clearTimeout(aiT);updateGoal();showScreen('homeScreen')};
+const openModal=id=>document.getElementById(id).classList.add('open');
+const closeModal=id=>document.getElementById(id).classList.remove('open');
+
+function updateGoal(){
+  const c=QUESTIONS.length;
+  document.getElementById('topCnt').textContent=c;
+  document.getElementById('goalCnt').textContent=c;
+  document.getElementById('goalFill').style.width=Math.min(100,(c/1000)*100).toFixed(1)+'%';
+}
+
+document.querySelectorAll('#aiPills .dpill').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#aiPills .dpill').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active'); S.aiDiff=b.dataset.d;
+});
+
+function readSet(){
+  S.timerSec=Number(document.getElementById('tmrSel').value);
+  S.skipLim=Number(document.getElementById('skpSel').value);
+  S.series=Number(document.getElementById('serSel').value);
+  S.cat=document.getElementById('catSel').value;
+}
+function startGame(mode, size){
+  dropOnline(); readSet();
+  S.mode=mode; S.size=size||5; S.myTeam=1; S.round=1; S.scores={1:0,2:0}; S.streaks={1:0,2:0};
+  document.getElementById('roomPill').style.display='none';
+  newRound(false); showScreen('gameScreen');
+}
+function newRound(inc){
+  stopT(); clearTimeout(aiT);
+  if(S.mode==='online'&&!isHost){sendOn({type:'REMATCH'});return}
+  if(inc) S.round++;
+  S.board=shuffle(LETTERS).slice(0,S.size*S.size);
+  S.owners=Array(S.size*S.size).fill(0);
+  S.turn=inc?(S.round%2===1?1:2):1;
+  S.sel=null; S.q=null; S.skips={1:S.skipLim,2:S.skipLim};
+  S.over=false; S.winner=0; S.winPath=[]; S.locked=false; S.tried=null; S.hostRev=false;
+  hideFb(); updateUI(); setBanner(turnText()); pushState();
+  if(S.mode==='ai'&&S.turn===2) schedAI();
+}
+function rematch(){
+  closeModal('winModal');
+  if(S.series>0 && (S.scores[1]>=S.series||S.scores[2]>=S.series)){S.scores={1:0,2:0};S.round=0;S.streaks={1:0,2:0}}
+  newRound(true);
+}
+
+function pickQ(ltr){
+  let p=QUESTIONS.filter(x=>x.letter===ltr);
+  if(S.cat!=='all'){const f=p.filter(x=>x.cat===S.cat); if(f.length) p=f;}
+  const unused=p.filter(x=>!S.used.includes(norm(x.q)));
+  const pool=unused.length?unused:p;
+  if(!pool.length) return {letter:ltr,cat:'عام',q:`سؤال حر لحرف (${ltr}): اذكر اسماً أو مصطلحاً يبدأ بحرف ${ltr}.`,a:'إجابة حرة',note:''};
+  const q=pool[Math.floor(Math.random()*pool.length)];
+  S.used.push(norm(q.q)); if(S.used.length>Math.max(120,QUESTIONS.length-6)) S.used.shift();
+  return q;
+}
+
+const canAct=()=>S.mode==='online'?S.turn===S.myTeam:S.mode==='ai'?S.turn===1:true;
+const tName=t=>S.mode==='ai'?(t===1?'أنت':'الذكاء الاصطناعي'):S.mode==='online'?(t===S.myTeam?'أنت':'خصمك'):(t===1?'السماوي':'المرجاني');
+const turnText=()=>S.over?`🏆 فاز ${tName(S.winner)}!`:`دور الفريق ${tName(S.turn)} — اختر حرفاً من الخلية!`;
+
+function clickHex(i){
+  if(S.over||S.locked||S.owners[i]!==0) return;
+  if(S.sel!==null&&S.q){toast('أنهِ السؤال الحالي أو اضغط تخطي / كشف');return}
+  if(S.mode==='online'&&!canAct()){toast('انتظر دورك!');return}
+  if(S.mode==='ai'&&S.turn!==1) return;
+  if(S.mode==='online'&&!isHost){sendOn({type:'SEL',i});return}
+  openHex(i);
+}
+function openHex(i){
+  sfx.sel(); S.sel=i; S.q=pickQ(S.board[i]); S.tried=null; S.hostRev=false; hideFb();
+  document.getElementById('ansInp').value=''; updateUI();
+  setBanner(`حرف «${S.board[i]}» — للفريق ${tName(S.turn)}`);
+  startT(); pushState();
+  if(S.mode==='ai'&&S.turn===2) aiAnswer();
+  else if(canAct()&&S.mode!=='host') setTimeout(()=>document.getElementById('ansInp').focus(),90);
+}
+function submitAns(){
+  if(S.over||!S.q||S.locked||!canAct()) return;
+  const v=document.getElementById('ansInp').value.trim();
+  if(!v){toast('اكتب الإجابة أولاً!');return}
+  if(S.mode==='online'&&!isHost){sendOn({type:'ANS',v});return}
+  evalAns(v,S.turn);
+}
+function evalAns(v,team){
+  if(isCorrectAns(v,S.q)){
+    stopT(); sfx.ok();
+    showFb('ok',`✅ صحيح! «${S.q.a}»${S.q.note?' — '+S.q.note:''}`);
+    claim(S.sel,team);
+  } else {
+    sfx.bad(); onWrong(team,`❌ غير مطابقة (${v}).`);
+  }
+}
+function claim(i,team){
+  S.owners[i]=team; S.locked=true;
+  const wp=winPath(S.owners,team,S.size);
+  drawHexSVG('hexSvg',S.board,S.owners,S.size,S.sel,wp||[],true);
+  if(wp){
+    S.over=true; S.winner=team; S.winPath=wp; S.scores[team]++;
+    S.streaks[team]++; S.streaks[team===1?2:1]=0;
+    sfx.win(); confetti(); updateUI(); pushState();
+    setTimeout(()=>{
+      const champ=S.series>0&&S.scores[team]>=S.series;
+      document.getElementById('wTitle').textContent=champ?`👑 بطل السلسلة: ${tName(team)}!`:`🏆 انتصر الفريق ${tName(team)}!`;
+      document.getElementById('wSub').textContent=champ?'تم حسم البطولة بجدارة!':'مسار سداسي متكامل ونخبوي!';
+      document.getElementById('ws1').textContent=S.scores[1];
+      document.getElementById('ws2').textContent=S.scores[2];
+      openModal('winModal');
+    },700);
+    return;
+  }
+  if(!S.owners.includes(0)){S.over=true;toast('امتلأت اللوحة بدون فائز — ابدأ جولة جديدة!');return}
+  setBanner(`🎉 اكتسب الفريق ${tName(team)} حرف «${S.board[i]}»!`); pushState();
+  setTimeout(()=>{
+    S.sel=null;S.q=null;S.locked=false;S.tried=null;S.turn=team===1?2:1;hideFb();updateUI();setBanner(turnText());pushState();
+    if(S.mode==='ai'&&S.turn===2) schedAI();
+  },1350);
+}
+function onWrong(team,msg){
+  stopT(); const o=team===1?2:1;
+  if(S.tried===null){
+    S.tried=team; S.turn=o; showFb('info',`${msg} فرصة السرقة للفريق ${tName(o)}!`);
+    setBanner(`⚡ تحويل السؤال للفريق ${tName(o)}!`); document.getElementById('ansInp').value='';
+    updateUI(); startT(); pushState();
+    if(S.mode==='ai'&&S.turn===2) aiAnswer();
+  } else {
+    showFb('bad',`${msg} الإجابة الصحيحة: «${S.q.a}»${S.q.note?' — '+S.q.note:''}`);
+    S.locked=true; pushState();
+    setTimeout(()=>{
+      S.sel=null;S.q=null;S.locked=false;S.tried=null;S.turn=o;updateUI();setBanner(turnText());pushState();
+      if(S.mode==='ai'&&S.turn===2) schedAI();
+    },2200);
+  }
+}
+function skipQ(){
+  if(S.over||!S.q||S.locked||(!canAct()&&S.mode!=='host')) return;
+  if(S.mode==='online'&&!isHost){sendOn({type:'SKP'});return}
+  if(S.skipLim<99&&S.skips[S.turn]<=0){toast('انتهت تخطياتك لهذه الجولة!');return}
+  sfx.skp(); if(S.skipLim<99) S.skips[S.turn]--;
+  S.q=pickQ(S.board[S.sel]); S.hostRev=false; document.getElementById('ansInp').value='';
+  showFb('info',`⏭️ سؤال جديد لنفس الحرف «${S.board[S.sel]}»!`); updateUI(); startT(); pushState();
+}
+function revealQ(){
+  if(S.over||!S.q||S.locked||!canAct()) return;
+  if(S.mode==='online'&&!isHost){sendOn({type:'REV'});return}
+  stopT(); sfx.rev();
+  showFb('info',`👁️ الإجابة: «${S.q.a}»${S.q.note?' — '+S.q.note:''}`);
+  S.locked=true; pushState();
+  setTimeout(()=>{
+    S.sel=null;S.q=null;S.locked=false;S.tried=null;S.turn=S.turn===1?2:1;updateUI();setBanner(turnText());pushState();
+    if(S.mode==='ai'&&S.turn===2) schedAI();
+  },2200);
+}
+function hostJudge(ok){
+  if(S.over||!S.q||S.locked) return;
+  if(ok){stopT();sfx.ok();showFb('ok',`✅ صحيح للفريق ${tName(S.turn)}!`);claim(S.sel,S.turn)}
+  else{sfx.bad();onWrong(S.turn,'✗ إجابة غير صحيحة.')}
+}
+function toggleHostAns(){
+  if(!S.q) return; S.hostRev=!S.hostRev;
+  if(S.hostRev) showFb('info',`👁️ الإجابة: «${S.q.a}»${S.q.note?' — '+S.q.note:''}`); else hideFb();
+}
+function pressBuzzer(team){
+  if(S.mode!=='host'||!S.q||S.locked) return;
+  sfx.buzz(); S.turn=team; updateUI();
+  setBanner(`🔔 ضغط الفريق ${tName(team)} الجرس أولاً!`);
+}
+
+/* الذكاء الاصطناعي */
+function schedAI(){
+  clearTimeout(aiT); setBanner('🤖 الذكاء الاصطناعي يحلل المسار الأقصر...');
+  aiT=setTimeout(()=>{const i=bestAIHex();if(i!==null)openHex(i)},S.aiDiff==='elite'?1000:1450);
+}
+function aiAnswer(){
+  clearTimeout(aiT);
+  const acc={easy:.44,medium:.65,hard:.82,elite:.93}[S.aiDiff]||.65;
+  setBanner('🤖 الذكاء الاصطناعي يفكّر في الإجابة...');
+  aiT=setTimeout(()=>{
+    if(S.over||!S.q||S.turn!==2||S.locked) return;
+    if(Math.random()<acc) evalAns(S.q.a,2); else onWrong(2,'🤖 أخطأ الذكاء الاصطناعي!');
+  },1650);
+}
+
+/* المؤقت */
+function startT(){
+  stopT();
+  if(S.timerSec<=0){document.getElementById('tRing').style.display='none';return}
+  document.getElementById('tRing').style.display='block';
+  tLeft=S.timerSec; paintT();
+  tInt=setInterval(()=>{
+    tLeft--; if(tLeft<=5&&tLeft>0) sfx.tick(); paintT();
+    if(tLeft<=0){
+      stopT(); if(S.mode==='online'&&!isHost) return; if(S.mode==='ai'&&S.turn===2) return;
+      sfx.bad(); onWrong(S.turn,'⏰ انتهى الوقت!');
+    }
+  },1000);
+}
+const stopT=()=>{if(tInt){clearInterval(tInt);tInt=null}};
+function paintT(){
+  const n=document.getElementById('tNum'), a=document.getElementById('tArc');
+  n.textContent=Math.max(0,tLeft); n.classList.toggle('warn',tLeft<=5);
+  a.style.strokeDashoffset=(169.65*(1-Math.max(0,tLeft)/(S.timerSec||30))).toFixed(1);
+  a.style.stroke=tLeft<=5?'#ff4764':tLeft<=10?'#ff8524':'#ffcc33';
+}
+
+/* واجهة */
+const setBanner=m=>document.getElementById('banner').textContent=m;
+const showFb=(t,m)=>{const e=document.getElementById('qFb');e.className=`qfb show ${t}`;e.textContent=m};
+const hideFb=()=>{const e=document.getElementById('qFb');e.className='qfb';e.textContent=''};
+
+function updateUI(){
+  drawHexSVG('hexSvg',S.board,S.owners,S.size,S.sel,S.winPath,true);
+  document.getElementById('sc1').textContent=S.scores[1];
+  document.getElementById('sc2').textContent=S.scores[2];
+  document.getElementById('st1').textContent=S.streaks[1]>=2?`🔥×${S.streaks[1]}`:'';
+  document.getElementById('st2').textContent=S.streaks[2]>=2?`🔥×${S.streaks[2]}`:'';
+  document.getElementById('tb1').classList.toggle('active',S.turn===1&&!S.over);
+  document.getElementById('tb2').classList.toggle('active',S.turn===2&&!S.over);
+  document.getElementById('rdLbl').textContent=`الجولة ${S.round}`;
+  const df={easy:'مبتدئ',medium:'متوسط',hard:'خبير',elite:'نخبوي'}[S.aiDiff];
+  document.getElementById('mdLbl').textContent=S.mode==='ai'?`ذكاء (${df}) • ${S.size}×${S.size}`:S.mode==='online'?`أونلاين • أنت: ${S.myTeam===1?'السماوي':'المرجاني'}`:S.mode==='host'?'مُقدّم + جرس':'لاعبان محلياً';
+  document.getElementById('tn1').textContent=S.mode==='ai'?'أنت (السماوي)':'السماوي';
+  document.getElementById('tn2').textContent=S.mode==='ai'?`الذكاء (${df})`:'المرجاني';
+  document.getElementById('buzzers').classList.toggle('show',S.mode==='host'&&!!S.q&&!S.over);
+
+  if(!S.q){document.getElementById('qEmpty').style.display='block';document.getElementById('qActive').style.display='none';return}
+  document.getElementById('qEmpty').style.display='none';
+  document.getElementById('qActive').style.display='flex';
+  document.getElementById('qLtr').textContent=S.board[S.sel]||S.q.letter;
+  const ce=document.getElementById('qCat');
+  ce.textContent=S.q.cat==='جغرافي'?'🗺️ جغرافي وخرائطي':S.q.cat==='ديني'?'🕌 ديني':S.q.cat==='أدبي'?'📜 أدبي':'💡 ثقافي عام';
+  ce.className=`qcat ${S.q.cat}`;
+  document.getElementById('qTxt').textContent=S.q.q;
+
+  const ih=S.mode==='host';
+  document.getElementById('ansWrap').style.display=ih?'none':'block';
+  document.getElementById('stdActs').style.display=ih?'none':'grid';
+  document.getElementById('hostActs').style.display=ih?'flex':'none';
+  const sk=S.skipLim>=99?'∞':S.skips[S.turn];
+  document.getElementById('skpCnt').textContent=sk;
+  document.getElementById('skpCntH').textContent=sk;
+  const ok=canAct()&&!S.locked&&!S.over;
+  document.getElementById('ansInp').disabled=!ok;
+  document.getElementById('subBtn').disabled=!ok;
+  document.getElementById('skpBtn').disabled=!ok||(S.skipLim<99&&S.skips[S.turn]<=0);
+  document.getElementById('revBtn').disabled=!ok;
+}
+
+/* أونلاين PeerJS + رابط دعوة مباشر */
+function genCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';return Array.from({length:5},()=>c[Math.floor(Math.random()*c.length)]).join('')}
+function createRoom(){
+  if(typeof Peer==='undefined'){toast('مكتبة الأونلاين غير متوفرة حالياً.');return}
+  dropOnline(); readSet(); isHost=true; S.mode='online'; S.size=Number(document.getElementById('sizeSel').value); S.myTeam=1;
+  roomCode=genCode();
+  document.getElementById('omCode').textContent=roomCode;
+  document.getElementById('omStat').textContent='⏳ بانتظار انضمام صديقك...';
+  openModal('onModal');
+  peer=new Peer('nukhba-pro-'+roomCode);
+  peer.on('error',e=>document.getElementById('omStat').textContent='⚠️ خطأ اتصال: '+e.type);
+  peer.on('connection',c=>{
+    conn=c; bindConn(); document.getElementById('omStat').textContent='✅ انضم صديقك! جاري البدء...';
+    setTimeout(()=>{
+      closeModal('onModal'); S.round=1; S.scores={1:0,2:0};
+      document.getElementById('roomPill').style.display='inline-flex';
+      document.getElementById('roomCodeLbl').textContent=roomCode;
+      newRound(false); showScreen('gameScreen');
+    },600);
+  });
+}
+function joinRoom(prefill){
+  const code=(prefill||document.getElementById('joinInp').value).trim().toUpperCase();
+  if(code.length<4){toast('أدخل كود الغرفة الصحيح!');return}
+  if(typeof Peer==='undefined'){toast('مكتبة الأونلاين غير متوفرة.');return}
+  dropOnline(); isHost=false; S.mode='online'; S.myTeam=2; roomCode=code;
+  document.getElementById('omCode').textContent=code;
+  document.getElementById('omStat').textContent='⏳ جاري الاتصال بالغرفة...';
+  openModal('onModal');
+  peer=new Peer();
+  peer.on('open',()=>{conn=peer.connect('nukhba-pro-'+code,{reliable:true});bindConn()});
+  peer.on('error',e=>document.getElementById('omStat').textContent='⚠️ تعذر العثور على الغرفة: '+e.type);
+}
+function bindConn(){
+  conn.on('open',()=>{
+    if(!isHost){
+      closeModal('onModal');
+      document.getElementById('roomPill').style.display='inline-flex';
+      document.getElementById('roomCodeLbl').textContent=roomCode;
+      showScreen('gameScreen'); toast('متصل بالغرفة! أنت الفريق المرجاني.');
+    }
+  });
+  conn.on('data',m=>{
+    if(!m) return;
+    if(m.type==='REACT'){spawnE(m.e);return}
+    if(!isHost){
+      if(m.type==='SYNC'){
+        const pw=S.over; Object.assign(S,m.p); S.mode='online'; S.myTeam=2; updateUI();
+        if(S.q) startT(); else stopT(); setBanner(turnText());
+        if(S.over&&!pw&&S.winner){sfx.win();confetti();openModal('winModal')}
+      }
+      return;
+    }
+    if(m.type==='SEL'&&S.turn===2&&S.owners[m.i]===0&&!S.q) openHex(m.i);
+    if(m.type==='ANS'&&S.turn===2&&S.q&&!S.locked) evalAns(m.v,2);
+    if(m.type==='SKP'&&S.turn===2&&S.q&&!S.locked) skipQ();
+    if(m.type==='REV'&&S.turn===2&&S.q&&!S.locked) revealQ();
+    if(m.type==='REMATCH') newRound(true);
+  });
+}
+function pushState(){
+  if(S.mode!=='online'||!isHost||!conn?.open) return;
+  const {size,timerSec,skipLim,round,scores,streaks,board,owners,turn,sel,q,skips,over,winner,winPath:wp,locked,tried}=S;
+  conn.send({type:'SYNC',p:{size,timerSec,skipLim,round,scores,streaks,board,owners,turn,sel,q,skips,over,winner,winPath:wp,locked,tried}});
+}
+const sendOn=d=>{if(conn?.open)conn.send(d)};
+const cancelOnline=()=>{closeModal('onModal');dropOnline()};
+function dropOnline(){try{conn?.close()}catch{}try{peer?.destroy()}catch{}conn=null;peer=null;isHost=false}
+function copyInviteLink(){
+  const base=location.href.split('?')[0];
+  const txt=location.protocol.startsWith('http')?`${base}?room=${roomCode}`:roomCode;
+  navigator.clipboard?.writeText(txt);
+  toast(location.protocol.startsWith('http')?'تم نسخ رابط الدعوة المباشر!':'تم نسخ كود الغرفة: '+roomCode);
+}
+
+/* بنك الأسئلة */
+function openBank(){renderCov();renderBank();showScreen('bankScreen')}
+function renderCov(){
+  const cnt={}; LETTERS.forEach(l=>cnt[l]=0); QUESTIONS.forEach(q=>cnt[q.letter]=(cnt[q.letter]||0)+1);
+  document.getElementById('covGrid').innerHTML=LETTERS.map(l=>`<div class="cchip ${bLtr===l?'active':''}" onclick="setBLtr('${l}')"><strong>${l}</strong><small>${cnt[l]}</small></div>`).join('');
+}
+function setBLtr(l){bLtr=l;renderCov();renderBank()}
+function renderBank(){
+  document.getElementById('bTot').textContent=QUESTIONS.length;
+  const sr=norm(document.getElementById('bSrch').value), ct=document.getElementById('bCat').value;
+  const fl=QUESTIONS.filter(x=>(!bLtr||x.letter===bLtr)&&(ct==='all'||x.cat===ct)&&(!sr||norm(x.q+' '+x.a).includes(sr)));
+  document.getElementById('bList').innerHTML=fl.slice(0,220).map(x=>`<div class="bitem"><div class="bltr">${x.letter}</div><div><strong style="display:block;font-size:14px;margin-bottom:3px">${x.q}</strong><small style="color:var(--ok);font-weight:800">الإجابة: ${x.a}</small> <small style="color:var(--muted)">[${x.cat}] ${x.note?'• '+x.note:''}</small></div></div>`).join('')||'<p style="text-align:center;color:var(--muted);padding:18px">لا توجد نتائج مطابقة.</p>';
+}
+function mergeBatch(arr){
+  const seen=new Set(QUESTIONS.map(x=>norm(x.q))); let added=0;
+  for(const raw of arr){
+    const o=toObj(raw); if(!o.letter||!o.q||!o.a) continue;
+    const nl=norm(o.letter).charAt(0); if(!LETTERS.includes(nl)) continue;
+    const nq=norm(o.q); if(seen.has(nq)) continue;
+    seen.add(nq); QUESTIONS.push({letter:nl,cat:['ديني','جغرافي','أدبي','عام'].includes(o.cat)?o.cat:'عام',q:o.q.trim(),a:o.a.trim(),note:(o.note||'').trim()}); added++;
+  }
+  saveExtras(); updateGoal(); renderCov(); renderBank();
+  toast(`🎉 أُضيف ${added} سؤالاً جديداً! الإجمالي الآن: ${QUESTIONS.length} سؤال.`);
+}
+function importPaste(){
+  try{
+    const data=JSON.parse(document.getElementById('pasteBox').value.trim());
+    if(!Array.isArray(data)) throw new Error('أدخل مصفوفة JSON [...]');
+    mergeBatch(data); document.getElementById('pasteBox').value='';
+  }catch(e){toast('صيغة JSON غير صحيحة: '+e.message)}
+}
+function importFile(ev){
+  const f=ev.target.files?.[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=e=>{try{const d=JSON.parse(e.target.result);if(!Array.isArray(d))throw new Error('ليست مصفوفة');mergeBatch(d)}catch(err){toast('خطأ: '+err.message)}ev.target.value=''};
+  r.readAsText(f,'utf-8');
+}
+function exportBank(){
+  const bl=new Blob([JSON.stringify(QUESTIONS)],{type:'application/json;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download=`nukhba-huroof-${QUESTIONS.length}.json`; a.click();
+}
+
+/* مؤثرات */
+function react(e){spawnE(e);if(S.mode==='online')sendOn({type:'REACT',e})}
+function spawnE(e){const d=document.createElement('div');d.className='femo';d.textContent=e;d.style.left=(34+Math.random()*32)+'%';document.body.appendChild(d);setTimeout(()=>d.remove(),1550)}
+function confetti(){
+  const c=document.getElementById('confetti'), x=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const cols=['#00e5ff','#ff2e93','#ffcc33','#0ff09a','#fff'];
+  const ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*180,w:7+Math.random()*7,h:5+Math.random()*5,c:cols[Math.floor(Math.random()*5)],vx:-2.5+Math.random()*5,vy:3+Math.random()*5,r:Math.random()*360,vr:-9+Math.random()*18}));
+  let f=0; (function step(){x.clearRect(0,0,c.width,c.height);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r*Math.PI/180);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()}if(++f<140)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})();
+}
+let tt=null; function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3200)}
+
+document.getElementById('ansInp').addEventListener('keydown',e=>{if(e.key==='Enter')submitAns()});
+document.getElementById('joinInp').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom()});
+window.addEventListener('keydown',e=>{
+  if(S.mode==='host'&&S.q&&!S.over&&document.activeElement.tagName!=='INPUT'){
+    if(e.key.toLowerCase()==='a') pressBuzzer(1);
+    if(e.key.toLowerCase()==='l') pressBuzzer(2);
+  }
+});
+
+renderMiniPreview(); updateGoal();
+const autoRoom=new URLSearchParams(location.search).get('room');
+if(autoRoom) setTimeout(()=>joinRoom(autoRoom),450);
+</script>
+</body>
+</html>
